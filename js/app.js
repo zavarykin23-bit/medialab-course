@@ -32,4 +32,14 @@
     return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   }
 
+  function lessonById(id) { return course.lessons.find((lesson) => lesson.id === id); }
+  function completedCount() { return course.lessons.filter((lesson) => Object.hasOwn(progress.scores, lesson.id)).length; }
+  function finalUnlocked() { return completedCount() === totalLessons; }
+  function completionPercent() { return Math.round(((completedCount() + (progress.finalBest === null ? 0 : 1)) / (totalLessons + 1)) * 100); }
+  function xp() {
+    return window.MediaProgress.xp(progress);
+  }
+  function level() { return Math.floor(xp() / 100) + 1; }
+  function lessonUnlocked(index) { return index === 0 || Object.hasOwn(progress.scores, course.lessons[index - 1].id); }
+  function nextLesson() { return course.lessons.find((lesson) => !Object.hasOwn(progress.scores, lesson.id)); }
 })();
