@@ -2,3 +2,5 @@
 .media-library-section { margin:32px 0; }
 .media-library-section h2 { color:#443054; font-size:23px; letter-spacing:-.5px; }
 .media-library-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
+.course-picture,.course-video { margin:0 0 20px; overflow:hidden; border:1px solid #e9e0f3; border-bottom:3px solid #dfd1ee; border-radius:18px; background:#fff; }
+.course-picture img,.course-video video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#f5effb; }
