@@ -40,4 +40,7 @@
     }
     return result;
   }
+  function isBetter(score, total, previous, previousTotal) {
+    return previous === undefined || previous === null || score * previousTotal > previous * total || (score * previousTotal === previous * total && total >= previousTotal);
+  }
 })();
