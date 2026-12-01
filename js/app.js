@@ -14,4 +14,13 @@
   let progress = loadProgress();
   let cleanupMission = null;
 
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      return window.MediaProgress.normalize(saved, course);
+    } catch {
+      return window.MediaProgress.normalize(null, course);
+    }
+  }
+
 })();
