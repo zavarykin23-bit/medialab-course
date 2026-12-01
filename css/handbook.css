@@ -1,0 +1,100 @@
+.hb {
+  --hb-ink: #322543;
+  --hb-text: #493d56;
+  --hb-dim: #6b5b79;
+  --hb-line: #e2d9ed;
+  --hb-accent: #6441a3;
+  color: var(--hb-ink);
+  overflow-wrap: anywhere;
+}
+.hb h1, .hb h2, .hb h3 { line-height: 1.17; text-wrap: pretty; }
+.hb h1 { margin: 0 0 14px; font-size: clamp(32px, 4vw, 52px); letter-spacing: -.045em; }
+.hb h2 { font-size: clamp(21px, 2.2vw, 29px); letter-spacing: -.025em; }
+.hb h3 { font-size: 21px; letter-spacing: -.018em; }
+.hb small, .hb-meta { color: var(--hb-dim); font-size: 13px; }
+.hb-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: clamp(20px, 4vw, 46px); position: relative; overflow: hidden;
+  border: 1px solid #dcd0f2; border-radius: 22px;
+  background: linear-gradient(110deg, #f3edff 42%, #efddf4 75%, #ffebcf);
+}
+.hb-hero > div { z-index: 1; width: min(100%, 610px); }
+.hb-hero p, .hb-reader-header p { color: var(--hb-text); font-size: 17px; line-height: 1.65; }
+.hb-hero img { object-fit: contain; flex: 0 1 165px; min-width: 0; height: 190px; align-self: end; margin: -14px 0 -35px; }
+.hb-download, .hb-lesson-link, .hb-reader-end a { display: inline-flex; gap: 10px; align-items: center; font-weight: 650; }
+.hb-download { padding: 11px 17px; border-radius: 10px; background: #593a87; color: white; }
+.hb-download:hover { background: #46296f; }
+.hb-library { margin: 30px 0; }
+.hb-search { display: grid; gap: 7px; color: var(--hb-dim); font-size: 14px; font-weight: 650; }
+.hb-search input, .hb-panel select { background: white; border: 1px solid #c8b7d8; color: var(--hb-ink); padding: 11px 13px; border-radius: 9px; }
+.hb-meta:empty { margin: 0 0 18px; }
+.hb-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.hb-card, .hb-result {
+  display: grid; gap: 8px; align-content: start; padding: 20px; border: 1px solid var(--hb-line);
+  border-bottom-width: 3px; border-radius: 16px; background: white;
+}
+.hb-card:hover, .hb-result:hover { border-color: #b6a1d1; background: #faf6ff; }
+.hb-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.hb-card-top .lesson-icon { width: 40px; height: 40px; font-size: 19px; border-radius: 12px; }
+.hb-card strong, .hb-result strong { font-size: 18px; line-height: 1.3; }
+.hb-card > span:last-child, .hb-result > span { font-size: 14px; color: var(--hb-dim); line-height: 1.5; }
+.hb-result { margin-bottom: 8px; gap: 4px; }
+.hb-panel, .hb-toc { background: white; border: 1px solid var(--hb-line); border-radius: 14px; padding: 16px 20px; }
+.hb-panel { margin: 12px 0; }
+.hb-panel summary, .hb-qa summary { cursor: pointer; font-weight: 650; }
+.hb-panel summary span { color: var(--hb-accent); margin-left: 6px; }
+.hb-panel label { display: block; font-size: 14px; color: var(--hb-dim); margin: 16px 0; }
+.hb-panel select { margin-left: 6px; padding: 5px 8px; }
+.hb-saved-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--hb-line); padding: 10px 0; }
+.hb-saved-row small { display: block; margin-bottom: 4px; }
+.hb-saved-row a, .hb-sources a { color: var(--hb-accent); text-decoration: underline; text-underline-offset: 3px; }
+.hb-saved-row button, .hb-save { border: 1px solid #c5b4d7; color: var(--hb-accent); border-radius: 8px; font-size: 12px; padding: 7px 10px; background: white; flex: none; }
+.hb-save[aria-pressed=true] { background: #ede3f8; border-color: #a48abd; }
+.hb-lesson-link { margin: 18px 0; color: #623e90; background: #f0e9fa; padding: 13px 15px; border-radius: 12px; }
+.hb-reader-header { max-width: 900px; margin: 10px 0 30px; }
+.hb-reader-header small, .hb-print-chapter > small { display: block; color: var(--hb-accent); font-weight: 700; margin-bottom: 10px; }
+.hb-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(180px, 25%); align-items: start; gap: clamp(18px, 2.5vw, 38px); }
+.hb-toc { grid-column: 2; grid-row: 1; position: sticky; top: 16px; font-size: 14px; line-height: 1.5; }
+.hb-toc ol { margin: 12px 0; padding-left: 20px; }
+.hb-toc li { margin: 7px 0; color: var(--hb-dim); }
+.hb-toc > a { display: block; margin-top: 4px; color: var(--hb-accent); }
+.hb-toc a:hover { text-decoration: underline; }
+.hb-reading { color: var(--hb-text); font-size: 17px; line-height: 1.7; }
+.hb-layout .hb-reading { grid-column: 1; grid-row: 1; border-top: 2px solid #d6c6e8; }
+.hb-reading h2, .hb-reading h3 { color: var(--hb-ink); }
+.hb-reading h2 { margin: 38px 0 15px; }
+.hb-section { padding: 20px 0 10px; border-bottom: 1px solid var(--hb-line); }
+.hb-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hb-section-heading h3 { margin: 0; scroll-margin-top: 18px; }
+.hb-reading p { margin: 12px 0; }
+.hb-example { background: #f3eef8; border-left: 3px solid #ab88cb; border-radius: 0 12px 12px 0; padding: 18px; margin-bottom: 15px; }
+.hb-example ol { padding-left: 25px; margin: 12px 0 0; }
+.hb-example li + li { margin-top: 8px; }
+.hb-qa { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--hb-line); }
+.hb-qa summary { scroll-margin-top: 18px; }
+.hb-sources { padding-left: 22px; font-size: 15px; line-height: 1.6; }
+.hb-sources li + li { margin-top: 6px; }
+.hb-figure { margin: 20px 0; }
+.hb-figure img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.hb-figure figcaption { margin-top: 6px; color: var(--hb-dim); font-size: 14px; }
+.hb-reader-end { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; }
+.hb-reader-end a { color: var(--hb-accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1060px) {
+  .hb-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hb-layout { display: flex; flex-direction: column; }
+  .hb-toc { position: static; width: 100%; }
+}
+@media (max-width: 650px) {
+  .hb-hero { padding: 20px; }
+  .hb-hero img { display: none; }
+  .hb-cards { grid-template-columns: 1fr; }
+  .hb-card { padding: 14px 16px; }
+  .hb-example { padding: 14px; }
+  .hb-reading { font-size: 16px; }
+  .hb-section-heading { flex-wrap: wrap; gap: 4px 10px; }
+  .sidebar .nav { width: 100%; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1px; overflow: visible; }
+  .sidebar .nav-link { flex-direction: column; justify-content: center; gap: 2px; padding: 5px 1px; font-size: 10px; }
+  .sidebar .nav-count { display: none; }
+}
+.hb-edition { max-width: 840px; margin: auto; }
+.hb-print-chapter { margin-top: 40px; }
