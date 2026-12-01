@@ -174,4 +174,43 @@
         <p class="hb-print-lead">${html(chapters[l.id].lead)}</p>${chapterBody(l, true)}</article>`).join("")}</div>`;
   }
 
+  function mount(root, lesson, sectionKey) {
+    const page = root.querySelector(".hb");
+    if (!page) return;
+    if (lesson && byPath.has(route(lesson.id, sectionKey))) {
+      const target = document.getElementById(lesson.id + "-" + sectionKey);
+      const disclosure = target?.closest("details");
+      if (disclosure) disclosure.open = true;
+      if (target) { target.focus({preventScroll:true}); target.scrollIntoView({block:"start"}); }
+    }
+    const field = page.querySelector("#hb-query");
+    field?.addEventListener("input", () => {
+      const result = search(field.value);
+      page.querySelector("#hb-results").innerHTML = result.markup;
+      page.querySelector("#hb-search-status").textContent = result.status;
+    });
+    const order = page.querySelector("#hb-order");
+    function refreshSaved() {
+      page.querySelector("#hb-count").textContent = saved.length;
+      page.querySelector("#hb-saved").innerHTML = savedList(order.value);
+    }
+    order?.addEventListener("change", refreshSaved);
+    page.addEventListener("click", event => {
+      const button = event.target.closest("[data-save], [data-remove]");
+      if (!button) return;
+      const path = button.dataset.save || button.dataset.remove;
+      const adding = !saved.includes(path) && !button.dataset.remove;
+      saved = saved.filter(item => item !== path);
+      if (adding) saved.unshift(path);
+      try { localStorage.setItem(bookmarkKey, JSON.stringify(saved)); } catch { /* Сохраняем в памяти вкладки. */ }
+      if (order) {
+        refreshSaved();
+        (page.querySelector("[data-remove]") || order).focus();
+      } else {
+        button.textContent = adding ? "В закладках" : "В закладки";
+        button.setAttribute("aria-pressed", String(adding));
+      }
+    });
+  }
+  window.Handbook = { catalog, chapter, mount, printEdition };
 })();
