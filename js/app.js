@@ -128,4 +128,19 @@
     return shell(`<section class="map-hero"><div><span class="hero-tag">✦ ТВОЙ МАРШРУТ</span><h1>Шаг за шагом<br>к новым знаниям</h1><p>Исследуй девять инструментов студии: от первой открытки до собственной анимации.</p><div class="map-hero-progress"><strong>${completionPercent()}% пути пройдено</strong>${progressBar(completionPercent(), "Прогресс на карте")}</div></div><img class="nihi-map-image" src="${nihiImages.idle}" alt="Нихи сопровождает тебя на учебном пути" width="200" height="300"><span class="nihi-map-spark" aria-hidden="true">✦</span></section><div class="map-layout"><section class="path-section" aria-label="Путь по урокам">${journeyPath()}</section><aside class="journey-aside"><div class="aside-progress-card"><span class="aside-kicker">МОИ ДОСТИЖЕНИЯ</span><div class="aside-achievement">⚡ <strong>${xp()} XP</strong></div><div class="aside-achievement">✦ <strong>Уровень ${level()}</strong></div><div class="aside-achievement">✓ <strong>${completedCount()} из ${totalLessons} уроков</strong></div></div><div class="aside-tip"><span class="aside-tip-star">✦</span><strong>От Нихи</strong><p>Выбирай подсвеченный этап. Закрытые темы станут доступны после мини-теста.</p></div><button class="reset-button" type="button" data-action="reset">Сбросить прогресс</button></aside></div>`, "lessons");
   }
 
+  function renderLesson(lesson, forceOverview = false) {
+    if (!lessonUnlocked(lesson.number - 1)) return renderLessons();
+    const session = progress.session?.kind === "lesson" && progress.session.id === lesson.id ? progress.session : null;
+    if (session && !forceOverview) return renderQuiz(lesson.title, lesson.questions, "lesson", lesson.id);
+    const done = Object.hasOwn(progress.scores, lesson.id);
+    const missionDone = progress.labs[lesson.id]?.completed;
+    const canTest = done || missionDone;
+    const theory = lesson.theory.map((block, i) => `<article class="theory-card"><span class="theory-number">${String(i + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(block.title)}</h3><p>${escapeHtml(block.text)}</p></div></article>`).join("");
+    return shell(`<a class="back-link" href="#/lessons">← Назад в студию</a><div class="lesson-header"><span class="lesson-icon big ${lesson.accent}">${escapeHtml(lesson.icon)}</span><div><span class="eyebrow purple">УРОК ${String(lesson.number).padStart(2, "0")} · ${lesson.duration} МИНУТ</span><h1>${escapeHtml(lesson.title)}</h1><p>${escapeHtml(lesson.subtitle)}</p></div></div>
+      <div class="lesson-steps" aria-label="Этапы урока"><span>01 · Игровая миссия ${missionDone ? "✓" : ""}</span><span>02 · Открытие</span><span>03 · Проверка знаний</span></div>
+      ${window.MediaMissions.render(lesson.id, progress.labs[lesson.id])}
+      <details class="lesson-reference"><summary>📖 Справочник Нихи — почему это работает?</summary><div class="goal-box">${icon("book")}<div><strong>Что ты узнаешь</strong><span>${escapeHtml(lesson.goal)}</span></div></div><div class="theory-list">${theory}</div></details>
+      <div class="lesson-cta"><div><strong>${session ? "Проверка уже начата" : canTest ? "Закрепим открытие?" : "Сначала выполни миссию"}</strong><span>${canTest ? `${lesson.questions.length} вопросов · выбор, сопоставление и несколько ответов` : "Экспериментируй, затем нажми «Проверить миссию»"}</span></div><button class="button button-primary" type="button" data-action="${session ? "resume-quiz" : "start-lesson"}" data-id="${lesson.id}" ${canTest || session ? "" : "disabled"}>${session ? "Продолжить проверку" : done ? "Повторить проверку" : "Закрепить знания"} ${icon("arrow")}</button></div>`, "lessons");
+  }
+
 })();
