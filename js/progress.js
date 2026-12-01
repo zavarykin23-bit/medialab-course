@@ -22,4 +22,22 @@
     if (answered && (typeof s.feedback?.correct !== "boolean" || s.feedback.correct !== isCorrect(qs[s.questionIndex], s.selected))) return false;
     return s.answers.length === s.questionIndex + Number(answered) && s.answers.every(v => v === 0 || v === 1) && (!answered || s.answers.at(-1) === Number(s.feedback.correct)) && validSelection(qs[s.questionIndex], s.selected, answered);
   }
+  function normalize(saved, course) {
+    const result = { version: course.version, scores: {}, scoreTotals: {}, labs: {}, finalBest: null, finalTotal: course.finalQuestions.length, session: null };
+    if (!saved || typeof saved !== "object") return result;
+    for (const lesson of course.lessons) {
+      const total = saved.version === 2 ? saved.scoreTotals?.[lesson.id] : 3;
+      const score = saved.scores?.[lesson.id];
+      if ([3, lesson.questions.length].includes(total) && Number.isInteger(score) && score >= 0 && score <= total) { result.scores[lesson.id] = score; result.scoreTotals[lesson.id] = total; }
+      if (saved.labs?.[lesson.id]) result.labs[lesson.id] = window.MediaMissions.normalize(lesson.id, saved.labs[lesson.id]);
+    }
+    const finalTotal = saved.version === 2 ? saved.finalTotal : 10;
+    if ([10, course.finalQuestions.length].includes(finalTotal) && Number.isInteger(saved.finalBest) && saved.finalBest >= 0 && saved.finalBest <= finalTotal) { result.finalBest = saved.finalBest; result.finalTotal = finalTotal; }
+    if (validSession(saved.session, course)) {
+      const s = saved.session, i = course.lessons.findIndex(l => l.id === s.id);
+      const unlocked = s.kind === "final" ? course.lessons.every(l => Object.hasOwn(result.scores, l.id)) : i === 0 || Object.hasOwn(result.scores, course.lessons[i - 1]?.id);
+      if (unlocked) result.session = { ...s, answers: [...s.answers], selected: Array.isArray(s.selected) ? [...s.selected] : s.selected };
+    }
+    return result;
+  }
 })();
