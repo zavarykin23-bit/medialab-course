@@ -100,4 +100,28 @@
       <div class="journey-layout"><section class="path-section" aria-labelledby="path-heading"><div class="path-section-head"><div><span class="eyebrow purple">ШАГ ЗА ШАГОМ К ЦЕЛИ</span><h2 id="path-heading">Твой учебный путь</h2><p>Игровая миссия → открытие → проверка знаний.</p></div><span class="path-count">${completedCount()} / ${totalLessons} уроков</span></div>${journeyPath()}</section><aside class="journey-aside" aria-label="Сводка курса"><div class="aside-progress-card"><span class="aside-kicker">ТВОЙ ПРОГРЕСС</span><div class="aside-progress-number">${completionPercent()}<small>%</small></div>${progressBar(completionPercent(), "Прохождение курса")}<p>Уже пройдено ${completedCount()} из ${totalLessons} уроков. Продолжай в своём темпе!</p></div><div class="aside-tip"><span class="aside-tip-star">✦</span><strong>Совет от Нихи</strong><p>Ошибки помогают учиться. Каждый урок можно пройти ещё раз и улучшить результат.</p></div></aside></div>`, "home");
   }
 
+  function journeyNode(lesson, isFinal = false) {
+    const index = isFinal ? totalLessons : lesson.number - 1;
+    const done = isFinal ? progress.finalBest !== null : Object.hasOwn(progress.scores, lesson.id);
+    const unlocked = isFinal ? finalUnlocked() : lessonUnlocked(index);
+    const state = done ? "done" : unlocked ? "current" : "locked";
+    const status = done ? "Пройден" : unlocked ? "Доступен" : "Закрыт";
+    const label = isFinal ? "ФИНАЛЬНЫЙ ЭТАП" : `УРОК ${String(lesson.number).padStart(2, "0")} · ${lesson.duration} МИН`;
+    const title = isFinal ? "Итоговый тест" : lesson.title;
+    const subtitle = isFinal ? "Проверь знания по всему курсу" : lesson.subtitle;
+    const symbol = done ? icon("check") : unlocked ? isFinal ? "🏆" : escapeHtml(lesson.icon) : icon("lock");
+    const body = `<span class="path-node" aria-hidden="true">${symbol}</span><span class="path-card"><span class="path-card-overline">${label}</span><strong>${escapeHtml(title)}</strong><span class="path-card-subtitle">${escapeHtml(subtitle)}</span><span class="path-status">${status}${unlocked ? ` ${icon("arrow")}` : ""}</span></span>`;
+    const className = `path-step ${state} ${isFinal ? "final-step" : ""}`;
+    return unlocked ? `<a class="${className}" href="${isFinal ? "#/final" : `#/lesson/${lesson.id}`}" aria-label="${escapeHtml(title)} — ${status}">${body}</a>` : `<div class="${className}" aria-label="${escapeHtml(title)} — ${status}">${body}</div>`;
+  }
+
+  function journeyPath() {
+    const chapters = [
+      { title: "Первые открытия", note: "Графика и основы мультимедиа", lessons: course.lessons.slice(0, 3), number: "01" },
+      { title: "Звук и движение", note: "От аудио до цифрового видео", lessons: course.lessons.slice(3, 6), number: "02" },
+      { title: "Собери всё вместе", note: "Кодеки, анимация и практика", lessons: course.lessons.slice(6, 9), number: "03" }
+    ];
+    return `<div class="journey-path">${chapters.map((chapter) => `<div class="path-chapter"><div class="chapter-banner"><span class="chapter-number">${chapter.number}</span><span><small>ГЛАВА ${chapter.number}</small><strong>${chapter.title}</strong><em>${chapter.note}</em></span><span class="chapter-spark" aria-hidden="true">✦</span></div><div class="path-steps">${chapter.lessons.map((lesson) => journeyNode(lesson)).join("")}</div></div>`).join("")}<div class="path-finale">${journeyNode(null, true)}</div></div>`;
+  }
+
 })();
