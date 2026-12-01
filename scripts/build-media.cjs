@@ -93,3 +93,20 @@ function keyframes(seconds=1,moving=false) {
 }
 async function png(name,source,width) { await sharp(Buffer.from(source)).resize({width}).png().toFile(path.join(OUT,name)); }
 async function still(name,source,width) { fs.writeFileSync(path.join(OUT,name+'.svg'),source); await png(name+'.png',source,width); }
+async function video(name,scene) {
+  const binaryDir=path.join(ROOT,'.tools/media/imageio_ffmpeg/binaries');
+  const ffmpeg=process.env.FFMPEG_PATH || path.join(binaryDir,fs.readdirSync(binaryDir).find(f=>/^ffmpeg.*\.exe$/.test(f)));
+  const args=['-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1280x720','-framerate','30','-i','pipe:0','-an','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',path.join(OUT,name+'.mp4')];
+  const encoder=spawn(ffmpeg,args,{windowsHide:true});
+  let log=''; encoder.stderr.on('data',data=>log+=data.toString());
+  const completion=new Promise((resolve,reject)=>{encoder.on('error',reject);encoder.on('close',code=>code===0?resolve():reject(Error(log)));});
+  // Consume failures immediately even if a pipe write fails first.
+  completion.catch(()=>{});
+  encoder.stdin.on('error',()=>{});
+  for(let i=0;i<180;i++) {
+    const data=await sharp(Buffer.from(scene(i/30))).resize(1280,720).removeAlpha().raw().toBuffer();
+    if(!encoder.stdin.write(data)) await once(encoder.stdin,'drain');
+  }
+  encoder.stdin.end(); await completion;
+  console.log('Rendered '+name+' (6 s, 30 fps, 1280×720)');
+}
