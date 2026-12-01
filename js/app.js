@@ -223,4 +223,13 @@
     }
   }
 
+  function startQuiz(kind, id) {
+    if (kind === "final" && !finalUnlocked()) return;
+    if (kind === "lesson" && (!lessonById(id) || !lessonUnlocked(lessonById(id).number - 1) || (!progress.labs[id]?.completed && !Object.hasOwn(progress.scores, id)))) return;
+    progress.session = { version: course.version, kind, id, step: "quiz", questionIndex: 0, answers: [], feedback: null, selected: null };
+    save();
+    navigate(kind === "final" ? "#/final" : `#/lesson/${id}`);
+    window.scrollTo(0, 0);
+  }
+
 })();
