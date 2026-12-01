@@ -143,4 +143,22 @@
       <div class="lesson-cta"><div><strong>${session ? "Проверка уже начата" : canTest ? "Закрепим открытие?" : "Сначала выполни миссию"}</strong><span>${canTest ? `${lesson.questions.length} вопросов · выбор, сопоставление и несколько ответов` : "Экспериментируй, затем нажми «Проверить миссию»"}</span></div><button class="button button-primary" type="button" data-action="${session ? "resume-quiz" : "start-lesson"}" data-id="${lesson.id}" ${canTest || session ? "" : "disabled"}>${session ? "Продолжить проверку" : done ? "Повторить проверку" : "Закрепить знания"} ${icon("arrow")}</button></div>`, "lessons");
   }
 
+  function questionHtml(question, selected, answered) {
+    if (question.type === "choice" || question.type === "multi") {
+      const multiple = question.type === "multi";
+      return `<fieldset class="answer-options" ${answered ? "disabled" : ""}><legend class="sr-only">${multiple ? "Выберите все правильные ответы" : "Выберите один ответ"}</legend>${question.options.map((option, index) => {
+        const checked = multiple ? Array.isArray(selected) && selected.includes(index) : selected === index;
+        return `<label class="answer-option ${checked ? "selected" : ""}"><input type="${multiple ? "checkbox" : "radio"}" name="answer" value="${index}" ${checked ? "checked" : ""}><span class="option-letter">${multiple ? checked ? "✓" : "+" : String.fromCharCode(65 + index)}</span><span>${escapeHtml(option)}</span></label>`;
+      }).join("")}</fieldset>`;
+    }
+    const options = [...question.pairs].reverse().map(pair => pair.right);
+    return `<div class="match-rows">${question.pairs.map((pair, index) => `<label class="match-row"><span>${escapeHtml(pair.left)}</span><select data-match="${index}" ${answered ? "disabled" : ""}><option value="">Выберите соответствие</option>${options.map(option => `<option value="${escapeHtml(option)}" ${selected?.[index] === option ? "selected" : ""}>${escapeHtml(option)}</option>`).join("")}</select></label>`).join("")}</div>`;
+  }
+
+  function answerText(question) {
+    if (question.type === "choice") return question.options[question.answer];
+    if (question.type === "multi") return question.answers.map(i => question.options[i]).join("; ");
+    return question.pairs.map(pair => `${pair.left} — ${pair.right}`).join("; ");
+  }
+
 })();
