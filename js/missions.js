@@ -48,4 +48,11 @@
       default: return [];
     }
   }
+  function range(key, label, min, max, step, value, unit) {
+    return `<label class="lab-range" for="lab-${key}"><span>${label}</span><output data-output="${key}">${value}${unit}</output></label><input id="lab-${key}" data-field="${key}" data-unit="${unit}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
+  }
+  function select(key, label, options, value) {
+    return `<label class="lab-select"><span>${label}</span><select data-field="${key}" aria-label="${label}">${options.map(([v, text]) => `<option value="${esc(v)}" ${value === v ? "selected" : ""}>${esc(text)}</option>`).join("")}</select></label>`;
+  }
+  const empty = [["", "Выбери…"]];
 })();
