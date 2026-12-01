@@ -286,4 +286,51 @@
     window.scrollTo(0, 0);
   }
 
+  root.addEventListener("click", (event) => {
+    const control = event.target.closest("[data-action]");
+    if (!control) return;
+    const action = control.dataset.action;
+    if (action === "start-lesson") startQuiz("lesson", control.dataset.id);
+    else if (action === "start-final") startQuiz("final", "final");
+    else if (action === "resume-quiz") navigate(control.dataset.id === "final" ? "#/final" : `#/lesson/${control.dataset.id}`);
+    else if (action === "next-question") nextQuestion();
+    else if (action === "reset" && window.confirm("Удалить весь прогресс и результаты тестов в этом браузере?")) {
+      progress = window.MediaProgress.normalize(null, course);
+      save();
+      navigate("#/home");
+    }
+  });
+
+  root.addEventListener("submit", (event) => {
+    if (event.target.id !== "answer-form") return;
+    event.preventDefault();
+    submitAnswer();
+  });
+
+  root.addEventListener("input", (event) => {
+    if (event.target.closest("#answer-form")) {
+      const message = document.getElementById("form-message");
+      if (message) message.textContent = "";
+      const session = progress.session;
+      if (!session || session.feedback) return;
+      const questions = session.kind === "final" ? course.finalQuestions : lessonById(session.id).questions;
+      const question = questions[session.questionIndex];
+      const form = document.getElementById("answer-form");
+      if (question.type === "match") session.selected = Array.from(form.querySelectorAll("[data-match]"), select => select.value);
+      else {
+        const values = Array.from(form.querySelectorAll('input[name="answer"]:checked'), input => Number(input.value));
+        session.selected = question.type === "multi" ? values : values[0] ?? null;
+        form.querySelectorAll(".answer-option").forEach(label => {
+          const checked = label.querySelector("input").checked;
+          label.classList.toggle("selected", checked);
+          if (question.type === "multi") label.querySelector(".option-letter").textContent = checked ? "✓" : "+";
+        });
+      }
+      save();
+    }
+  });
+
+  window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+  save();
+  render();
 })();
