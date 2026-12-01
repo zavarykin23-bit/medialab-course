@@ -121,4 +121,93 @@
     const d = definitions[id], s = normalize(id, saved);
     return `<section class="lab" id="mission" aria-labelledby="mission-title"><div class="lab-topline"><span>МИССИЯ ${String(Object.keys(definitions).indexOf(id) + 1).padStart(2, "0")} / 09</span><span class="lab-reward">${s.completed ? "✓ Получено 30 XP" : "+30 XP за открытие"}</span></div><div class="lab-heading"><span class="lab-emblem">${d.icon}</span><div><span class="eyebrow purple">${d.role}</span><h2 id="mission-title">${d.title}</h2></div></div><div class="lab-brief"><img src="assets/nihi/think.png" alt="Нихи" width="60" height="70"><p><strong>Задание от Нихи</strong>${d.brief}</p></div><div class="lab-workbench"><div class="lab-preview" id="lab-preview">${preview(id, s)}</div><div class="lab-controls">${controls(id, s)}</div></div><div class="lab-observation" id="lab-observation">Меняй параметры и наблюдай, что происходит. Здесь можно экспериментировать!</div><div class="lab-feedback ${s.completed ? "success" : ""}" id="mission-feedback" role="status" tabindex="-1">${s.completed ? `<strong>✦ Открытие в твоей коллекции · +30 XP</strong><p>${d.insight}</p>` : ""}</div><div class="lab-actions"><span>Без таймера и штрафов<br><small>Можно пробовать сколько угодно</small></span><button class="button button-primary" type="button" data-command="check">${s.completed ? "Проверить эксперимент" : "Проверить миссию"} →</button></div></section>`;
   }
+  function mount(host, id, saved, onChange) {
+    let s = normalize(id, saved), frame = 0, audio = null, stopped = false;
+    const lab = host.querySelector("#mission");
+    if (!lab) return () => {};
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function stop() { cancelAnimationFrame(frame); frame = 0; }
+    function drawPixels() {
+      const canvas = lab.querySelector("#lab-raster");
+      if (!canvas) return;
+      const c = canvas.getContext("2d"); c.fillStyle = "#c8eaf3"; c.fillRect(0, 0, 24, 24); c.fillStyle = "#ffcd77"; c.beginPath(); c.arc(18, 6, 3, 0, 7); c.fill(); c.fillStyle = "#a991e3"; c.beginPath(); c.moveTo(0, 24); c.lineTo(8, 6); c.lineTo(22, 24); c.fill(); c.fillStyle = "#6d5abd"; c.beginPath(); c.moveTo(6, 24); c.lineTo(16, 12); c.lineTo(24, 24); c.fill();
+    }
+    function observation() {
+      const messages = {
+        intro: `${[s.text, s.image, s.control].filter(Boolean).length} из 3 компонентов добавлено. ${s.tried ? "Ты изменил открытку действием — это интерактивность." : "Попробуй переключить день и ночь в самой открытке."}`,
+        graphics: `Масштаб ${s.zoom}%. ${s.zoom >= 300 ? "Посмотри на ступеньки по краям образца A и гладкие контуры B." : "Подвинь лупу дальше: при сильном увеличении разница заметнее."}`,
+        images: "Условия заказов важнее привычки выбирать один и тот же формат. Сравни прозрачность, потери и масштабирование.",
+        sound: `${s.frequency > 440 ? "Твой тон выше" : s.frequency < 440 ? "Твой тон ниже" : "Частота совпала"} образца. ${s.amplitude > 30 ? "Размах волны пока больше." : s.amplitude < 30 ? "Размах волны пока меньше." : "Амплитуда совпала."}`,
+        "audio-formats": s.format === "wav" || s.format === "flac" ? "В этой модели ползунок битрейта действует только для MP3/AAC. Выбери формат доставки." : `Каждые 16 кбит/с добавляют 120 КБ к минутному файлу. Сейчас: ${Math.round(audioSize(s))} КБ.`,
+        video: `При ${s.fps} FPS новый кадр появляется примерно каждые ${Math.round(1000 / s.fps)} мс. ${s.fps * 3 > 90 ? "Кадров больше бюджета — уменьши FPS." : s.fps < 24 ? "Бюджет есть, но частота ниже задания." : "Оба ограничения соблюдены."}`,
+        codecs: "Сначала выбери оболочку файла, затем способы кодирования изображения и звука. Контейнер не заменяет кодек.",
+        compression: "Смотри на тонкие полоски, края букв и переходы цветов. Снижение параметра качества уменьшает файл, но может портить детали.",
+        animation: "Серые звёзды — ключевые состояния, цветная — текущее. Ползунок времени позволяет увидеть любой промежуточный момент."
+      };
+      lab.querySelector("#lab-observation").textContent = messages[id];
+    }
+    function update() {
+      lab.querySelector("#mission-feedback").innerHTML = "";
+      lab.querySelector("#mission-feedback").className = "lab-feedback";
+      stop(); lab.querySelector("#lab-preview").innerHTML = preview(id, s); drawPixels(); observation();
+      lab.querySelectorAll("[data-output]").forEach(o => { const input = lab.querySelector(`[data-field="${o.dataset.output}"]`); o.textContent = `${s[o.dataset.output]}${input.dataset.unit}`; });
+      lab.querySelectorAll("[data-toggle]").forEach(b => { b.setAttribute("aria-pressed", String(s[b.dataset.toggle])); b.querySelector("small").textContent = s[b.dataset.toggle] ? "Добавлено ✓" : "Добавить +"; });
+      onChange({ ...s });
+    }
+    function onInput(event) {
+      const input = event.target.closest("[data-field]"); if (!input) return;
+      s[input.dataset.field] = input.type === "range" ? Number(input.value) : input.value;
+      update();
+    }
+    async function tone(reference) {
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error("unsupported");
+        audio ||= new Audio(); await audio.resume(); if (stopped) return;
+        const osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime;
+        osc.frequency.value = reference ? 440 : s.frequency; gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime((reference ? 30 : s.amplitude) / 100 * .12, now + .04); gain.gain.linearRampToValueAtTime(0, now + .7);
+        osc.connect(gain).connect(audio.destination); osc.start(); osc.stop(now + .72);
+      } catch { lab.querySelector("#lab-observation").textContent = "Браузер не включил звук. Волна и значения показывают тот же сигнал — миссию можно выполнить визуально."; }
+    }
+    function play() {
+      stop();
+      if (reduced.matches) { lab.querySelector("#lab-observation").textContent = id === "animation" ? "Уменьшение движения включено. Исследуй кадры ползунком времени." : "Уменьшение движения включено. Сравни количество кадров и интервал обновления в подписи."; return; }
+      const duration = id === "video" ? 3000 : 2000, start = performance.now();
+      let last = -Infinity;
+      function tick(now) {
+        if (stopped || !lab.isConnected) return;
+        const elapsed = Math.min(now - start, duration);
+        if (now - last >= (id === "video" ? 1000 / s.fps : 16) || elapsed === duration) {
+          const t = elapsed / 1000;
+          const x = id === "video" ? 5 + elapsed / duration * 90 : t <= 1 ? s.start + (s.middle - s.start) * t : s.middle + (s.end - s.middle) * (t - 1);
+          lab.querySelector("#lab-moving").style.left = `${x}%`;
+          if (id === "animation") { lab.querySelector("#lab-playhead").textContent = `${t.toFixed(1)} с · позиция ${Math.round(x)}%`; lab.querySelector('[data-field="time"]').value = String(Math.round(elapsed)); lab.querySelector('[data-output="time"]').textContent = `${Math.round(elapsed)} мс`; }
+          last = now;
+        }
+        if (elapsed < duration) frame = requestAnimationFrame(tick);
+        else if (id === "animation") { s.time = duration; onChange({ ...s }); }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function onClick(event) {
+      const toggle = event.target.closest("[data-toggle]");
+      if (toggle) { s[toggle.dataset.toggle] = !s[toggle.dataset.toggle]; update(); return; }
+      const button = event.target.closest("[data-command]"); if (!button) return;
+      const command = button.dataset.command;
+      if (command === "scene") { s.night = !s.night; s.tried = true; update(); lab.querySelector('[data-command="scene"]').focus(); }
+      if (command === "tone" || command === "reference") tone(command === "reference");
+      if (command === "play") play();
+      if (command === "check") {
+        const checks = criteria(id, s), passed = checks.every(c => c.ok), feedback = lab.querySelector("#mission-feedback");
+        feedback.className = `lab-feedback ${passed ? "success" : "retry"}`;
+        feedback.innerHTML = `<strong>${passed ? "✦ Получилось! Ты освоил новый инструмент." : "Почти! Вот что можно настроить:"}</strong><ul>${checks.map(c => `<li>${c.ok ? "✓" : "○"} ${c.text}</li>`).join("")}</ul><p>${definitions[id].insight}</p>`;
+        if (passed) { s.completed = true; onChange({ ...s }); }
+        host.querySelector("#mission-feedback")?.focus({ preventScroll: true });
+      }
+    }
+    lab.addEventListener("input", onInput); lab.addEventListener("click", onClick);
+    reduced.addEventListener("change", stop); drawPixels(); observation();
+    return () => { stopped = true; stop(); if (audio) audio.close().catch(() => {}); reduced.removeEventListener("change", stop); lab.removeEventListener("input", onInput); lab.removeEventListener("click", onClick); };
+  }
+  window.MediaMissions = { definitions, normalize, criteria, render, mount, audioSize };
 })();
