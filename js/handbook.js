@@ -17,4 +17,40 @@
   const route = (id, part = "") => "#/handbook/" + id + (part ? "/" + part : "");
   const number = lesson => String(lesson.number).padStart(2, "0");
 
+  function sources(items) {
+    return '<ul class="hb-sources">' + items.map(item =>
+      `<li><a href="${html(item.url)}" target="_blank" rel="noopener noreferrer">${html(item.title)}</a></li>`
+    ).join("") + "</ul>";
+  }
+
+  // Ключи закладок проверяются по действующему оглавлению при каждом чтении.
+  function anchors(lesson) {
+    const data = chapters[lesson.id];
+    return [
+      ...data.sections.map((s, i) => ({ key: "s" + (i + 1), title: s.title, texts: s.paragraphs })),
+      ...data.examples.map((e, i) => ({ key: "e" + (i + 1), title: e.title, texts: e.steps })),
+      ...data.review.map((r, i) => ({ key: "q" + (i + 1), title: r.q, texts: [r.a] }))
+    ];
+  }
+  const entries = lessons.flatMap(lesson => anchors(lesson).map(section => ({
+    ...section, lesson, path: route(lesson.id, section.key)
+  })));
+  const byPath = new Map(entries.map(row => [row.path, row]));
+  const related = {
+    intro: ["graphics/s1", "sound/s1"],
+    graphics: ["images/s5", "video/s2"],
+    images: ["graphics/s4", "compression/s3"],
+    sound: ["audio-formats/s2", "video/s6"],
+    "audio-formats": ["sound/s5", "compression/s4"],
+    video: ["codecs/s3", "animation/s2"],
+    codecs: ["video/s6", "audio-formats/s5"],
+    compression: ["images/s2", "audio-formats/s3"],
+    animation: ["video/s3", "graphics/s5"]
+  };
+  let saved = [];
+  try {
+    const list = JSON.parse(localStorage.getItem(bookmarkKey) || "[]");
+    if (Array.isArray(list)) saved = [...new Set(list.filter(path => byPath.has(path)))];
+  } catch { /* Закладки можно использовать в памяти, если хранилище недоступно. */ }
+
 })();
