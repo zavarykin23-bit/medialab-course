@@ -116,4 +116,62 @@
     };
   }
 
+  function chapterBody(lesson, print = false) {
+    const data = chapters[lesson.id];
+    const mark = key => print ? "" : bookmarkButton(route(lesson.id, key));
+    const heading = (title, key) => `<div class="hb-section-heading"><h3 tabindex="-1" id="${lesson.id}-${key}">${html(title)}</h3>${mark(key)}</div>`;
+    const sections = data.sections.map((section, i) => `<section class="hb-section">
+      ${heading(section.title, "s" + (i + 1))}${section.paragraphs.map(p => "<p>" + html(p) + "</p>").join("")}</section>`).join("");
+    const examples = data.examples.map((example, i) => `<section class="hb-example">
+      ${heading(example.title, "e" + (i + 1))}<ol>${example.steps.map(step => "<li>" + html(step) + "</li>").join("")}</ol></section>`).join("");
+    const review = data.review.map((item, i) => {
+      const key = "q" + (i + 1);
+      if (print) return `<div class="hb-printed-qa"><h3>${html(item.q)}</h3><p>${html(item.a)}</p></div>`;
+      return `<div class="hb-qa"><details><summary id="${lesson.id}-${key}">${html(item.q)}</summary><p>${html(item.a)}</p></details>${mark(key)}</div>`;
+    }).join("");
+    return sections + figure(lesson.id) + '<h2>Разбор примеров</h2>' + examples +
+      '<h2>Проверь себя</h2>' + review + '<h2>Источники главы</h2>' + sources(data.sources);
+  }
+
+  function figure(id) {
+    const illustrations = {
+      graphics: ["raster-vector", "При увеличении пейзажа сравни диагональные границы гор на левом и правом образцах."],
+      animation: ["keyframes", "Сопоставь положение звезды с метками времени на шкале."]
+    };
+    const image = illustrations[id];
+    if (!image) return "";
+    return `<figure class="hb-figure"><img src="assets/course-media/${image[0]}.svg" alt="${html(image[1])}" width="1600" height="900">
+      <figcaption>${html(image[1])}</figcaption></figure>`;
+  }
+
+  function chapter(lesson, unlocked) {
+    const data = chapters[lesson.id];
+    const index = lessons.indexOf(lesson);
+    const next = lessons[index + 1];
+    const links = anchors(lesson).filter(row => row.key.startsWith("s")).map(row =>
+      `<li><a href="${route(lesson.id, row.key)}">${html(row.title)}</a></li>`).join("");
+    const furtherReading = related[lesson.id].map(key => {
+      const row = byPath.get("#/handbook/" + key);
+      return `<li><a href="${row.path}">${html(row.title)}</a> · ${html(row.lesson.title)}</li>`;
+    }).join("");
+    return `<div class="hb"><a class="back-link" href="#/handbook">← Оглавление</a>
+      <header class="hb-reader-header"><small>Глава ${number(lesson)} из ${lessons.length}</small><h1>${html(lesson.title)}</h1><p>${html(data.lead)}</p></header>
+      <div class="hb-layout"><aside class="hb-toc"><strong>В этой главе</strong><ol>${links}</ol>
+        <a href="${route(lesson.id, "e1")}">Разбор примеров</a><a href="${route(lesson.id, "q1")}">Самопроверка</a></aside>
+      <article class="hb-reading">${chapterBody(lesson)}
+        <h2>Связанные темы</h2><ul class="hb-sources">${furtherReading}</ul>
+        <nav class="hb-reader-end" aria-label="Продолжить обучение">
+          ${unlocked ? `<a href="#/lesson/${lesson.id}/overview">К миссии урока →</a>` : '<a href="#/lessons">К учебному маршруту →</a>'}
+          ${next ? `<a href="${route(next.id)}">Следующая глава: ${html(next.title)} →</a>` : '<a href="#/handbook">Вернуться к оглавлению →</a>'}
+        </nav></article></div></div>`;
+  }
+
+  function printEdition() {
+    return `<div class="hb hb-edition"><header class="hb-print-title"><h1>Мультимедийные технологии</h1><p>Учебный справочник МедиаЛаб</p></header>
+      <section class="hb-print-index"><h2>Оглавление</h2><ol>${lessons.map(l => `<li><a href="#print-${l.id}">${html(l.title)}</a> <span>· ${html(l.subtitle)}</span></li>`).join("")}</ol>
+      <h2>Рекомендуемая литература</h2>${sources(books)}</section>
+      ${lessons.map(l => `<article class="hb-print-chapter hb-reading" id="print-${l.id}"><small>Глава ${number(l)}</small><h2 class="hb-print-name">${html(l.title)}</h2>
+        <p class="hb-print-lead">${html(chapters[l.id].lead)}</p>${chapterBody(l, true)}</article>`).join("")}</div>`;
+  }
+
 })();
