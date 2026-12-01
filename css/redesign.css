@@ -292,3 +292,41 @@ a.path-step:hover .path-card { transform: translateY(-2px); border-color: #c9b7f
 @keyframes nihi-bubble { 0%,100% { transform: translateY(0); } 28% { transform: translateY(-4px); } 52% { transform: translateY(0); } }
 @keyframes nihi-greet { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-8px) rotate(-4deg); } 70% { transform: translateY(-3px) rotate(3deg); } }
 
+@media (max-width: 1050px) {
+  .quiz-layout { grid-template-columns: minmax(0, 1fr) 196px; gap: 13px; }
+  .nihi-stage { height: 245px; }
+  .nihi-stage img { height: 330px; margin-bottom: -90px; }
+}
+
+@media (max-width: 750px) {
+  .quiz-layout { display: flex; flex-direction: column; gap: 0; }
+  .quiz-layout .quiz-card { order: 2; width: 100%; margin-top: 13px; }
+  .nihi-quiz { order: 1; display: flex; align-items: center; width: 100%; min-height: 100px; margin-top: 15px; border-radius: 17px; }
+  .nihi-quiz .nihi-stage { flex: none; width: 103px; height: 97px; }
+  .nihi-quiz .nihi-stage img { height: 210px; margin-bottom: -109px; }
+  .nihi-quiz .nihi-glow { width: 85px; height: 85px; left: 9px; bottom: -5px; }
+  .nihi-quiz figcaption { flex: 1; min-height: 0; margin: 8px 9px 8px 0; }
+  .nihi-quiz .nihi-star { font-size: 16px; }
+}
+
+@media (max-width: 650px) {
+  .hero-mascot-wrap .hero-mascot { height: 350px; right: -58px; bottom: -99px; }
+  .hero-nihi-star { right: 10px; bottom: 30px; font-size: 20px; }
+  .map-hero { min-height: 280px; }
+  .map-hero h1 { max-width: 205px; font-size: 28px; }
+  .map-hero p { max-width: 190px; }
+  .map-hero-progress { max-width: 190px; }
+  .map-hero .nihi-map-image { height: 270px; right: -35px; bottom: -115px; }
+  .nihi-map-spark { right: 15px; top: 24px; font-size: 18px; }
+  .nihi-result { min-height: 135px; gap: 3px; }
+  .nihi-result .nihi-stage { width: 105px; height: 132px; }
+  .nihi-result .nihi-stage img { height: 179px; margin-bottom: -46px; }
+  .nihi-result .nihi-glow { width: 90px; height: 90px; left: 8px; }
+  .nihi-result figcaption { margin-right: 8px; padding: 8px; }
+}
+
+@media (max-width: 380px) {
+  .hero-mascot-wrap .hero-mascot { right: -60px; }
+  .map-hero .nihi-map-image { right: -35px; }
+}
+
