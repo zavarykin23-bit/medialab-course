@@ -55,4 +55,15 @@
     return `<label class="lab-select"><span>${label}</span><select data-field="${key}" aria-label="${label}">${options.map(([v, text]) => `<option value="${esc(v)}" ${value === v ? "selected" : ""}>${esc(text)}</option>`).join("")}</select></label>`;
   }
   const empty = [["", "Выбери…"]];
+  function controls(id, s) {
+    if (id === "intro") return `<div class="lab-toolbox">${[["text", "T", "Заголовок"], ["image", "◈", "Пейзаж"], ["control", "☀", "Переключатель"]].map(([key, icon, label]) => `<button type="button" class="lab-tool" data-toggle="${key}" aria-pressed="${s[key]}"><b>${icon}</b>${label}<small>${s[key] ? "Добавлено ✓" : "Добавить +"}</small></button>`).join("")}</div>`;
+    if (id === "graphics") return `${range("zoom", "Масштаб лупы", 100, 500, 25, s.zoom, "%")}<div class="lab-control-grid">${select("left", "Образец A", [...empty, ["raster", "Растр"], ["vector", "Вектор"]], s.left)}${select("right", "Образец B", [...empty, ["raster", "Растр"], ["vector", "Вектор"]], s.right)}</div>`;
+    if (id === "images") return `<div class="lab-orders">${[["photo", "01 · Фотография", "Компактное фото с множеством оттенков. Потери допустимы."], ["sticker", "02 · Стикер", "Растровый рисунок с полупрозрачными краями, без потерь."], ["logo", "03 · Логотип", "Геометрический знак для визитки и большого плаката."]].map(([k, title, desc]) => `<div class="lab-order"><strong>${title}</strong><p>${desc}</p>${select(k, `Формат: ${title.slice(5)}`, [...empty, ...["JPEG", "PNG", "GIF", "SVG"].map(v => [v, v])], s[k])}</div>`).join("")}</div>`;
+    if (id === "sound") return `${range("frequency", "Частота", 110, 880, 10, s.frequency, " Гц")}${range("amplitude", "Амплитуда", 5, 90, 5, s.amplitude, "%")}<div class="lab-inline"><button class="button button-outline" data-command="reference">♫ Образец</button><button class="button button-outline" data-command="tone">♫ Мой сигнал</button></div>`;
+    if (id === "audio-formats") return `${select("format", "Формат подкаста", [["wav", "WAV · PCM"], ["flac", "FLAC · без потерь"], ["mp3", "MP3"], ["aac", "AAC"]], s.format)}${range("bitrate", "Битрейт MP3 / AAC", 64, 256, 16, s.bitrate, " кбит/с")}`;
+    if (id === "video") return `${range("fps", "Частота кадров", 4, 60, 1, s.fps, " FPS")}<button class="button button-outline" data-command="play">▶ Посмотреть 3 секунды</button>`;
+    if (id === "codecs") return `<div class="lab-control-grid three">${["container", "video", "audio"].map((k, i) => select(k, ["Оболочка", "Видеодорожка", "Аудиодорожка"][i], [...empty, ...["MP4", "H.264", "AAC"].map(v => [v, v])], s[k])).join("")}</div>`;
+    if (id === "compression") return range("quality", "Качество JPEG", 5, 95, 5, s.quality, "%");
+    return `<div class="lab-keyframes">${[["start", "◆ 0 секунд"], ["middle", "◆ 1 секунда"], ["end", "◆ 2 секунды"]].map(([k, label]) => `<div>${range(k, label, 0, 100, 5, s[k], "%")}</div>`).join("")}</div>${range("time", "Просмотр времени", 0, 2000, 100, s.time, " мс")}<button class="button button-outline" data-command="play">▶ Оживить звезду</button>`;
+  }
 })();
