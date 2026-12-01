@@ -10,4 +10,7 @@
   function picture(item, downloads=false) {
     return `<figure class="course-picture"><a href="${base+item.stem}.svg" target="_blank" rel="noopener" aria-label="Открыть изображение: ${item.title}"><img src="${base+item.stem}.svg" alt="${item.alt}" loading="lazy" width="${item.stem === 'cover' ? 1920 : 1600}" height="${item.stem === 'cover' ? 1080 : 900}"></a><figcaption>${item.note}</figcaption>${downloads ? `<div class="media-downloads"><a href="${base+item.stem}.svg" download>Скачать SVG</a><a href="${base+item.stem}.png" download>Скачать PNG</a></div>` : ''}</figure>`;
   }
+  function video(item, downloads=false) {
+    return `<figure class="course-video"><video controls playsinline preload="none" poster="${base+item.poster}.png" width="1280" height="720" aria-label="${item.title} — учебная анимация, 6 секунд"><source src="${base+item.video}.mp4" type="video/mp4">Ваш браузер не воспроизводит это видео. <a href="${base+item.video}.mp4">Скачать MP4</a></video><figcaption><strong>Анимация · 6 секунд · без звука</strong>${item.videoNote}</figcaption>${downloads ? `<div class="media-downloads"><a href="${base+item.video}.mp4" download>Скачать MP4 · 720p</a></div>` : ''}</figure>`;
+  }
 })();
