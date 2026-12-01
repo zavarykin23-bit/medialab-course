@@ -161,4 +161,20 @@
     return question.pairs.map(pair => `${pair.left} — ${pair.right}`).join("; ");
   }
 
+  function renderQuiz(title, questions, kind, id) {
+    const session = progress.session;
+    const index = session.questionIndex;
+    const question = questions[index];
+    const feedback = session.feedback;
+    const fraction = Math.round((index / questions.length) * 100);
+    const back = kind === "final" ? "#/final/overview" : `#/lesson/${id}/overview`;
+    const mood = feedback ? (feedback.correct ? "cheer" : "support") : "think";
+    const message = feedback ? (feedback.correct ? "Да! Так держать! ✨" : "Ошибаться нормально. Я рядом!") : "Подумай спокойно, у тебя получится!";
+    return shell(`<a class="back-link" href="${back}">← ${kind === "final" ? "К обзору теста" : "К уроку"}</a>
+      <div class="quiz-top"><span class="eyebrow purple">${kind === "final" ? "ИТОГОВЫЙ ТЕСТ" : "МИНИ-ТЕСТ · " + escapeHtml(title)}</span><strong>Вопрос ${index + 1} из ${questions.length}</strong></div>
+      ${progressBar(fraction, "Выполнение теста")}
+      <div class="quiz-layout"><article class="quiz-card"><span class="question-type">${question.type === "match" ? "СОПОСТАВЛЕНИЕ" : question.type === "multi" ? "ВЫБЕРИ ВСЕ ПРАВИЛЬНЫЕ ОТВЕТЫ" : "ОДИН ПРАВИЛЬНЫЙ ОТВЕТ"}</span><h1 tabindex="-1">${escapeHtml(question.prompt)}</h1><form id="answer-form">${questionHtml(question, session.selected, Boolean(feedback))}<div id="form-message" class="form-message" role="alert"></div>${feedback ? `<div tabindex="-1" class="feedback ${feedback.correct ? "correct" : "incorrect"}"><strong>${feedback.correct ? "Верно!" : "Пока не верно"}</strong><p>${escapeHtml(question.explanation)}</p>${!feedback.correct ? `<small>Правильный ответ: ${escapeHtml(answerText(question))}</small>` : ""}</div>` : ""}<div class="quiz-actions">${feedback ? `<button type="button" class="button button-primary" data-action="next-question">${index === questions.length - 1 ? "Посмотреть результат" : "Следующий вопрос"} ${icon("arrow")}</button>` : `<button type="submit" class="button button-primary">Проверить ответ ${icon("arrow")}</button>`}</div></form></article>${nihiCompanion(mood, message)}</div>
+      <p class="quiz-note">Ответь на каждый вопрос, чтобы завершить ${kind === "final" ? "тест" : "урок"}. Прогресс теста сохраняется автоматически.</p>`, kind === "final" ? "final" : "lessons");
+  }
+
 })();
