@@ -75,3 +75,19 @@ function rasterVector(zoom=4, moving=false) {
   b+=footer(moving?'Увеличение не добавляет новых деталей в растровый исходник.':'Выбор: фотографии — обычно растр; масштабируемые знаки — часто вектор.','01 / ГРАФИКА');
   return svg('Растр и вектор: сравнение при увеличении',b);
 }
+function keyframes(seconds=1,moving=false) {
+  const x=280+520*seconds;
+  let b=header(moving?'АНИМАЦИЯ 02 · 6 СЕКУНД':'АНИМАЦИЯ · РАЗБИРАЕМ ОСНОВЫ','Как рождается движение','Ключевые кадры задают состояния. Интерполяция соединяет их.');
+  b+=rect(80,256,1440,303,'#fff',28)+text(120,302,'СЦЕНА',16,C.muted,700,'letter-spacing="2"')+line(150,438,1450,438,'#e3d9ee',3);
+  for(let i=0;i<3;i++){
+    const px=280+520*i;
+    b+=line(px,352,px,485,'#e4d8ef',2,'stroke-dasharray="5 7"')+star(px,418,36,'#e5d9f2')+text(px,523,['10% · слева','50% · центр','90% · справа'][i],22,C.muted,600,'text-anchor="middle"');
+  }
+  if(!moving) for(let i=1;i<8;i++) b+=circle(280+i*130,418,7,'#cab5e6');
+  b+=circle(x,418,60,'#fff5df')+star(x,418,39,C.gold)+star(x-6,411,11,'#ffe8b8');
+  b+=rect(80,583,1440,180,'#ede4f9',25)+text(118,622,'ШКАЛА ВРЕМЕНИ',16,C.purple,700,'letter-spacing="2"')+line(280,668,1320,668,'#c5addf',5);
+  for(let i=0;i<3;i++) b+=rect(280+520*i-11,657,22,22,C.purple,4,`transform="rotate(45 ${280+520*i} 668)"`)+text(280+520*i,720,`${i} с`,24,C.purple,650,'text-anchor="middle"');
+  b+=line(x,637,x,692,'#db9b36',4)+circle(x,634,6,'#db9b36')+text(1450,627,`${seconds.toFixed(1)} с`,25,C.purple,750,'text-anchor="end"');
+  b+=footer(moving?'Промежуточные положения вычисляются автоматически.':'При линейной интерполяции за половину времени пройдена половина пути.','02 / АНИМАЦИЯ');
+  return svg('Ключевые кадры и линейная интерполяция',b);
+}
