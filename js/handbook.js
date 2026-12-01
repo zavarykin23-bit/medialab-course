@@ -53,4 +53,25 @@
     if (Array.isArray(list)) saved = [...new Set(list.filter(path => byPath.has(path)))];
   } catch { /* Закладки можно использовать в памяти, если хранилище недоступно. */ }
 
+  function bookmarkButton(path) {
+    const active = saved.includes(path);
+    return `<button type="button" class="hb-save" data-save="${path}" aria-pressed="${active}"
+      aria-label="Закладка: ${html(byPath.get(path).title)}">${active ? "В закладках" : "В закладки"}</button>`;
+  }
+
+  function savedList(order) {
+    let rows = saved.map(path => byPath.get(path));
+    if (order === "course") rows = entries.filter(row => saved.includes(row.path));
+    if (!rows.length) return "<p>Открой главу и нажми «В закладки» рядом с нужным разделом.</p>";
+    return rows.map(row => `<div class="hb-saved-row"><a href="${row.path}"><small>${html(row.lesson.title)}</small>${html(row.title)}</a>
+      <button type="button" data-remove="${row.path}" aria-label="Удалить закладку: ${html(row.title)}">Убрать</button></div>`).join("");
+  }
+
+  function cards() {
+    return `<div class="hb-cards">${lessons.map(lesson =>
+      `<a class="hb-card" href="${route(lesson.id)}"><span class="hb-card-top"><span class="lesson-icon ${lesson.accent}" aria-hidden="true">${lesson.icon}</span>
+        <small>Глава ${number(lesson)}</small></span><strong>${html(lesson.title)}</strong><span>${html(lesson.subtitle)}</span></a>`
+    ).join("")}</div>`;
+  }
+
 })();
