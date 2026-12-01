@@ -4,3 +4,6 @@
 .media-library-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
 .course-picture,.course-video { margin:0 0 20px; overflow:hidden; border:1px solid #e9e0f3; border-bottom:3px solid #dfd1ee; border-radius:18px; background:#fff; }
 .course-picture img,.course-video video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#f5effb; }
+.course-picture>a { display:block; }
+.course-picture figcaption,.course-video figcaption { padding:15px 18px; color:#796589; font-size:12px; line-height:1.7; }
+.course-video figcaption strong { display:block; margin-bottom:5px; color:#62477b; }
