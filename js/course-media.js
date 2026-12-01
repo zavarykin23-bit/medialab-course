@@ -18,4 +18,10 @@
     if (!item) return '';
     return `<section class="lesson-media" aria-label="Иллюстрации и анимации к теории"><h3>Посмотри, как это устроено</h3>${picture(item)}${item.video ? video(item) : ''}<a class="text-link" href="#/media">Открыть всю медиатеку →</a></section>`;
   }
+  function library() {
+    return `<div class="page-intro"><span class="eyebrow purple">УЧЕБНЫЕ МАТЕРИАЛЫ</span><h1>Медиатека</h1><p>Смотри, сравнивай и возвращайся к важным идеям.</p></div><div class="media-library-intro"><span>3 иллюстрации · 2 короткие анимации</span><a class="button button-primary" href="${base}MediaLab-media.zip" download>Скачать весь комплект ↓</a></div>
+      <section class="media-library-section"><h2>Заставка курса</h2>${picture(entries.cover,true)}</section>
+      ${[entries.graphics, entries.animation].map(item=>`<section class="media-library-section"><h2>${item.title}</h2><div class="media-library-grid">${picture(item,true)}${video(item,true)}</div></section>`).join('')}`;
+  }
+  window.CourseMedia = { lesson, library };
 })();
