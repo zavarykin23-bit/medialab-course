@@ -61,3 +61,13 @@ test('миграция сохраняет старые баллы, знамен�
   final.finalBest = 15;
   assert.equal(progress.xp(final), 50);
 });
+test('XP миссии начисляется единожды и сохраняется после восстановления', () => {
+  const p = progress.normalize(null, course);
+  p.labs.intro = missions.normalize('intro', { text: true, completed: true });
+  assert.equal(progress.xp(p), 30);
+  p.labs.intro.completed = true;
+  assert.equal(progress.xp(progress.normalize(p, course)), 30);
+  assert.equal(progress.isBetter(3, 6, 2, 3), false);
+  assert.equal(progress.isBetter(4, 6, 2, 3), true);
+  assert.equal(progress.isBetter(0, 6, undefined, undefined), true);
+});
