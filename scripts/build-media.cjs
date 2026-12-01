@@ -37,3 +37,6 @@ function landscape(pixels=false) {
   }
   return s;
 }
+function panelScene(x,y,w,h,zoom,pixels,key) {
+  return `<defs><clipPath id="${key}">${rect(x,y,w,h,'#fff',17)}</clipPath></defs><g clip-path="url(#${key})"><g transform="translate(${x+w/2} ${y+h/2}) scale(${w/160*zoom} ${h/90*zoom}) translate(-80 -45)">${landscape(pixels)}</g></g>`;
+}
