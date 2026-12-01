@@ -70,4 +70,26 @@
     return `<svg viewBox="0 0 240 150" role="img" aria-label="Пейзаж ${night ? "ночью" : "днём"}"><rect width="240" height="150" fill="${night ? "#272b60" : "#c8eaf3"}"/><circle cx="180" cy="35" r="19" fill="${night ? "#f3efff" : "#ffcd77"}"/><path d="M0 150 78 38 160 150Z" fill="#a991e3"/><path d="M70 150 163 67 240 150Z" fill="#6d5abd"/><path d="M52 75 78 38 105 75 78 64Z" fill="#fff7ee"/></svg>`;
   }
   let jpegSource;
+  const jpegCache = new Map();
+  function jpeg(quality) {
+    if (jpegCache.has(quality)) return jpegCache.get(quality);
+    if (!jpegSource) {
+      jpegSource = document.createElement("canvas"); jpegSource.width = 360; jpegSource.height = 210;
+      const c = jpegSource.getContext("2d");
+      const pixels = c.createImageData(360, 210);
+      for (let y = 0; y < 210; y++) for (let x = 0; x < 360; x++) {
+        const i = (y * 360 + x) * 4, noise = ((x * 73 + y * 131) % 31) - 15;
+        pixels.data[i] = 90 + x / 3 + noise; pixels.data[i + 1] = 120 + y / 3 + noise; pixels.data[i + 2] = 210 - y / 4 + noise; pixels.data[i + 3] = 255;
+      }
+      c.putImageData(pixels, 0, 0); c.fillStyle = "#ffe1a6"; c.beginPath(); c.arc(280, 52, 28, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#6652a8"; c.beginPath(); c.moveTo(0, 210); c.lineTo(124, 62); c.lineTo(270, 210); c.fill();
+      c.fillStyle = "#fbf6ff"; c.font = "bold 23px sans-serif"; c.fillText("MEDIA / 2026", 20, 38);
+      for (let x = 20; x < 180; x += 5) { c.fillStyle = x % 10 ? "#fff" : "#3c3163"; c.fillRect(x, 168, 2, 22); }
+    }
+    const url = jpegSource.toDataURL("image/jpeg", quality / 100);
+    const base64 = url.split(",")[1];
+    const bytes = base64.length * .75 - (base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0);
+    const result = { url, bytes }; jpegCache.set(quality, result); return result;
+  }
+  function jpegBytes(q) { return jpeg(q).bytes; }
 })();
