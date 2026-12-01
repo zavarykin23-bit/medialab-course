@@ -36,3 +36,26 @@ body { background: #fcfbff; }
 .main-content { width: min(100%, 1270px); padding: 32px clamp(22px, 3.6vw, 55px) 70px; }
 .footer { border-top: 1px solid #f0ecf8; background: #fff; }
 
+/* Приветствие и сопровождающий персонаж */
+.journey-hero, .map-hero { position: relative; overflow: hidden; border-radius: 27px; background: linear-gradient(115deg, #6550c1 0%, #8b72df 63%, #b49ef0 100%); color: #fff; box-shadow: 0 15px 31px #6753c02b; }
+.journey-hero { min-height: 310px; display: grid; grid-template-columns: minmax(0, 1fr) 285px; }
+.journey-hero::before, .map-hero::before { content: ""; position: absolute; width: 330px; height: 330px; right: -90px; top: -115px; border: 1px solid #ffffff33; border-radius: 50%; }
+.journey-hero::after { content: ""; position: absolute; width: 550px; height: 550px; right: -165px; top: -205px; border: 1px solid #ffffff21; border-radius: 50%; }
+.journey-hero-copy { z-index: 1; position: relative; padding: 43px 20px 37px 45px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 7px; border-radius: 100px; background: #ffffff2b; padding: 8px 13px; font-size: 10px; font-weight: 900; letter-spacing: 1.1px; }
+.journey-hero h1, .map-hero h1 { color: #fff; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.04; letter-spacing: -1.8px; margin: 20px 0 13px; font-weight: 850; }
+.journey-hero h1 em { font-style: normal; color: #ffdb91; }
+.journey-hero p, .map-hero p { max-width: 470px; color: #f3edff; font-size: 13px; line-height: 1.65; margin: 0 0 20px; }
+.hero-button { position: relative; z-index: 2; min-height: 47px; background: #fff; border-bottom: 4px solid #dacdf5; color: #6653c4; font-size: 12px; box-shadow: 0 8px 18px #43329a24; }
+.hero-button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px #43329a32; }
+.hero-button .icon { width: 17px; height: 17px; }
+.hero-confetti { position: absolute; font-size: 20px; color: #ead8ff; }
+.hero-confetti-one { top: 57px; right: 18%; }
+.hero-confetti-two { bottom: 37px; right: 12%; }
+.hero-mascot-wrap { z-index: 1; position: relative; min-height: 310px; }
+.hero-mascot { position: absolute; height: 360px; width: auto; max-width: none; right: 11px; bottom: -47px; object-fit: contain; filter: drop-shadow(0 16px 13px #42308e4d); }
+.mascot-name { position: absolute; top: 31px; right: 19px; z-index: 2; border-radius: 15px 15px 3px 15px; background: #fff; color: #6b55c9; padding: 10px 13px; font-size: 11px; font-weight: 850; box-shadow: 0 7px 21px #45319527; }
+.mascot-orbit { position: absolute; display: block; border-radius: 50%; background: #ffffff1e; }
+.orbit-a { width: 205px; height: 205px; right: 28px; bottom: -20px; }
+.orbit-b { width: 100px; height: 100px; right: 177px; top: 48px; }
+
