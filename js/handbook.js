@@ -74,4 +74,46 @@
     ).join("")}</div>`;
   }
 
+  function catalog() {
+    return `<div class="hb">
+      <header class="hb-hero"><div><h1>Учебный справочник</h1><p>От пикселя до видеоролика. Девять глав с опытами, расчётами и вопросами для самопроверки.</p>
+        <a class="hb-download" href="${pdfPath}" download>Скачать справочник в PDF ↓</a></div>
+        <img src="assets/nihi/think.png" alt="" width="180" height="210"></header>
+      <section class="hb-library"><h2>Оглавление</h2>
+        <label class="hb-search">Поиск по тексту <input type="search" id="hb-query" placeholder="Например, прозрачность или битрейт"></label>
+        <p id="hb-search-status" role="status" class="hb-meta"></p>
+        <div id="hb-results">${cards()}</div></section>
+      <details class="hb-panel"><summary>Мои закладки <span id="hb-count">${saved.length}</span></summary>
+        <label>Порядок <select id="hb-order"><option value="recent">Сначала новые</option><option value="course">По порядку глав</option></select></label>
+        <div id="hb-saved">${savedList("recent")}</div></details>
+      <details class="hb-panel"><summary>Рекомендуемая литература</summary>${sources(books)}</details></div>`;
+  }
+
+  function search(query) {
+    const tokens = normalize(query.trim()).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return { markup: cards(), status: "" };
+    const results = [];
+    for (const lesson of lessons) {
+      const introduction = normalize([lesson.title, lesson.subtitle, chapters[lesson.id].lead].join(" "));
+      if (tokens.every(t => introduction.includes(t))) {
+        results.push({ path: route(lesson.id), label: "Глава " + number(lesson), title: lesson.title, snippet: lesson.subtitle });
+      }
+    }
+    for (const row of entries) {
+      const text = normalize([row.title, ...row.texts].join(" "));
+      if (!tokens.every(t => text.includes(t))) continue;
+      const paragraph = row.texts.find(p => tokens.some(t => normalize(p).includes(t))) || row.texts[0];
+      const firstWord = tokens.find(t => normalize(paragraph).includes(t));
+      const offset = firstWord ? normalize(paragraph).indexOf(firstWord) : 0;
+      const start = Math.max(0, paragraph.lastIndexOf(" ", Math.max(0, offset - 55)));
+      const snippet = (start ? "…" : "") + paragraph.slice(start, start + 165).trim() + (start + 165 < paragraph.length ? "…" : "");
+      results.push({ path: row.path, label: row.lesson.title, title: row.title, snippet });
+    }
+    return {
+      status: results.length ? "Найдено: " + results.length : "Совпадений нет. Попробуй другое слово или его начало.",
+      markup: results.map(row => `<a class="hb-result" href="${row.path}"><small>${html(row.label)}</small>
+        <strong>${html(row.title)}</strong><span>${html(row.snippet)}</span></a>`).join("")
+    };
+  }
+
 })();
