@@ -183,4 +183,20 @@
     return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="final-intro"><span class="final-intro-icon">${icon("trophy")}</span><span class="eyebrow purple">ФИНАЛЬНЫЙ ЭТАП</span><h1>Итоговый тест</h1><p>${course.finalQuestions.length} вопросов по всем девяти темам. Для успешного прохождения нужно минимум ${Math.ceil(course.finalQuestions.length * .8)} правильных ответов — это не менее 80%.</p><div class="final-facts"><span>${icon("book")} ${course.finalQuestions.length} вопросов</span><span>${icon("clock")} около 15 минут</span><span>${icon("bolt")} +50 XP за успех</span></div>${progress.finalBest !== null ? `<div class="previous-result">Лучший результат: <strong>${progress.finalBest} из ${progress.finalTotal}</strong></div>` : ""}<button class="button button-primary" type="button" data-action="${progress.session?.kind === "final" ? "resume-quiz" : "start-final"}" data-id="final">${progress.session?.kind === "final" ? "Продолжить тест" : progress.finalBest === null ? "Начать тест" : "Пройти ещё раз"} ${icon("arrow")}</button></div>`, "final");
   }
 
+  function renderResult(id) {
+    const lesson = lessonById(id);
+    if (!lesson || !Object.hasOwn(progress.scores, id)) return renderLessons();
+    const score = progress.scores[id];
+    const next = course.lessons[lesson.number];
+    const target = next ? `#/lesson/${next.id}` : "#/final";
+    const action = next ? "Следующий урок" : "К итоговому тесту";
+    return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="result-card">${nihiCompanion(score > 0 ? "cheer" : "support", score > 0 ? "Новый этап открыт! Горжусь тобой!" : "Урок пройден. Давай закрепим тему!", "result")}<span class="result-icon">${icon("check")}</span><span class="eyebrow purple">УРОК ЗАВЕРШЁН</span><h1>${escapeHtml(lesson.title)}</h1><p>Тема пройдена, следующая ступень открыта. Отличная работа!</p><div class="result-score"><strong>${score} / ${progress.scoreTotals[id]}</strong><span>правильных ответов · лучший результат</span></div><div class="result-actions"><a class="button button-primary" href="${target}">${action} ${icon("arrow")}</a><a class="button button-outline" href="#/lesson/${lesson.id}">Повторить урок</a></div></div>`, "lessons");
+  }
+
+  function renderFinalResult() {
+    if (progress.finalBest === null) return renderFinal();
+    const passed = progress.finalBest >= Math.ceil(progress.finalTotal * .8);
+    return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="result-card final-result">${nihiCompanion(passed ? "cheer" : "support", passed ? "Ты справился! Это большое достижение!" : "Я верю в тебя. Попробуем ещё раз?", "result")}<span class="result-icon ${passed ? "" : "retry"}">${icon(passed ? "trophy" : "book")}</span><span class="eyebrow purple">ИТОГИ КУРСА</span><h1>${passed ? "Курс успешно пройден!" : "Есть возможность улучшить результат"}</h1><p>${passed ? "Ты освоил основы мультимедийных технологий и успешно прошёл итоговую проверку." : "Повтори сложные темы и попробуй пройти тест ещё раз. Сохраняется лучший результат."}</p><div class="result-score"><strong>${progress.finalBest} / ${progress.finalTotal}</strong><span>лучший результат · ${Math.round(progress.finalBest / progress.finalTotal * 100)}% правильных ответов</span></div><div class="result-actions"><a class="button button-primary" href="#/final">Пройти тест ещё раз ${icon("arrow")}</a><a class="button button-outline" href="#/lessons">Открыть карту курса</a></div></div>`, "final");
+  }
+
 })();
