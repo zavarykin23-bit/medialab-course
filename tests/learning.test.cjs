@@ -41,3 +41,8 @@ test('миссии требуют выполнения всех условий, 
   assert.equal(missions.criteria('audio-formats', { format: 'mp3', bitrate: 64 }).every(c => c.ok), false);
   assert.equal(missions.criteria('audio-formats', { format: 'aac', bitrate: 144 }).every(c => c.ok), false);
 });
+test('мультивыбор отклоняет лишние, повторные и пропущенные ответы', () => {
+  const q = course.lessons[0].questions[5];
+  assert.equal(progress.isCorrect(q, [3, 0, 1]), true);
+  for (const selection of [[0, 1], [0, 1, 2, 3], [0, 0, 1], ['0', '1', '3']]) assert.equal(progress.isCorrect(q, selection), false);
+});
