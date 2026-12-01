@@ -177,4 +177,10 @@
       <p class="quiz-note">Ответь на каждый вопрос, чтобы завершить ${kind === "final" ? "тест" : "урок"}. Прогресс теста сохраняется автоматически.</p>`, kind === "final" ? "final" : "lessons");
   }
 
+  function renderFinal(forceOverview = false) {
+    if (!finalUnlocked()) return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="locked-page"><span>${icon("lock")}</span><h1>Итоговый тест пока закрыт</h1><p>Заверши все 9 уроков, чтобы открыть проверку знаний.</p><a class="button button-primary" href="#/lessons">Перейти к урокам ${icon("arrow")}</a></div>`, "final");
+    if (progress.session?.kind === "final" && !forceOverview) return renderQuiz("Итоговый тест", course.finalQuestions, "final", "final");
+    return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="final-intro"><span class="final-intro-icon">${icon("trophy")}</span><span class="eyebrow purple">ФИНАЛЬНЫЙ ЭТАП</span><h1>Итоговый тест</h1><p>${course.finalQuestions.length} вопросов по всем девяти темам. Для успешного прохождения нужно минимум ${Math.ceil(course.finalQuestions.length * .8)} правильных ответов — это не менее 80%.</p><div class="final-facts"><span>${icon("book")} ${course.finalQuestions.length} вопросов</span><span>${icon("clock")} около 15 минут</span><span>${icon("bolt")} +50 XP за успех</span></div>${progress.finalBest !== null ? `<div class="previous-result">Лучший результат: <strong>${progress.finalBest} из ${progress.finalTotal}</strong></div>` : ""}<button class="button button-primary" type="button" data-action="${progress.session?.kind === "final" ? "resume-quiz" : "start-final"}" data-id="final">${progress.session?.kind === "final" ? "Продолжить тест" : progress.finalBest === null ? "Начать тест" : "Пройти ещё раз"} ${icon("arrow")}</button></div>`, "final");
+  }
+
 })();
