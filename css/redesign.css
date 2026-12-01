@@ -151,3 +151,93 @@ a.path-step:hover .path-card { transform: translateY(-2px); border-color: #c9b7f
 :focus-visible { outline: 3px solid #e3a242 !important; outline-offset: 4px; }
 .path-step:focus-visible { border-radius: 17px; }
 
+@media (max-width: 1180px) {
+  .journey-layout, .map-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; }
+  .journey-hero { grid-template-columns: minmax(0, 1fr) 230px; }
+  .hero-mascot { right: -30px; }
+  .path-card { padding: 10px; }
+}
+
+@media (max-width: 1010px) {
+  .journey-layout, .map-layout { grid-template-columns: 1fr; }
+  .journey-aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-layout .journey-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-layout .reset-button { grid-column: 1 / -1; }
+  .path-card-subtitle { display: block; }
+}
+
+@media (max-width: 850px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; width: 100%; border-right: 0; padding: 10px 20px; }
+  .brand { margin: 0; }
+  .nav { margin-left: auto; }
+  .sidebar-bottom, .sidebar-label { display: none; }
+  .nav-link { min-height: 40px; }
+  .main-content { padding-top: 26px; }
+}
+
+@media (max-width: 650px) {
+  .sidebar { padding: 10px 13px; gap: 10px; }
+  .brand { font-size: 20px; }
+  .brand-mark { width: 35px; height: 35px; font-size: 23px; }
+  .nav { margin: 0; width: 100%; justify-content: space-between; }
+  .nav-link { padding: 0 8px; border-width: 1px; font-size: 10px; gap: 5px; }
+  .nav-link .icon { width: 16px; height: 16px; }
+  .topbar { height: 58px; padding: 0 14px; }
+  .topbar-title { font-size: 10px; }
+  .topbar-title .eyebrow { font-size: 8px; }
+  .topbar-reward, .topbar-progress { padding: 6px 7px; font-size: 10px; }
+  .topbar-reward .icon, .topbar-progress .icon { width: 13px; height: 13px; }
+  .topbar-right { gap: 5px; }
+  .avatar { display: none; }
+  .main-content { padding: 15px 13px 42px; }
+  .journey-hero { display: block; min-height: 335px; border-radius: 21px; }
+  .journey-hero-copy { padding: 24px 22px; max-width: 100%; }
+  .journey-hero h1 { font-size: 31px; max-width: 245px; margin: 16px 0 8px; }
+  .journey-hero p { position: relative; z-index: 2; max-width: 235px; font-size: 11px; line-height: 1.55; margin-bottom: 15px; }
+  .hero-button { min-height: 42px; font-size: 11px; }
+  .hero-mascot-wrap { position: absolute; right: 0; bottom: 0; width: 145px; height: 205px; min-height: 0; }
+  .hero-mascot { height: 255px; right: -40px; bottom: -35px; }
+  .mascot-name { display: none; }
+  .hero-tag { font-size: 9px; }
+  .reward-strip { gap: 6px; margin: 12px 0 29px; }
+  .reward-item { min-height: 70px; gap: 5px; padding: 7px; border-radius: 12px; }
+  .reward-emoji { width: 26px; height: 26px; border-radius: 8px; font-size: 15px; }
+  .reward-item strong { font-size: 11px; }
+  .reward-item small { font-size: 8px; line-height: 1.2; }
+  .path-section-head { display: block; }
+  .path-section-head h2 { font-size: 23px; }
+  .path-count { display: inline-block; margin-top: 11px; }
+  .chapter-banner { min-height: 75px; padding: 12px 15px; border-radius: 16px; }
+  .chapter-number { width: 39px; height: 39px; font-size: 18px; }
+  .chapter-banner strong { font-size: 15px; }
+  .chapter-banner em { font-size: 10px; }
+  .path-steps::before { left: 36px; }
+  .path-step, .path-step:nth-child(even) { flex-direction: row; gap: 13px; min-height: 100px; }
+  .path-node, .path-step:nth-child(even) .path-node { width: 72px; height: 72px; margin: 0; font-size: 28px; }
+  .path-card { min-height: 80px; }
+  .path-step:nth-child(even) .path-card { text-align: left; }
+  .path-step:nth-child(even) .path-status { justify-content: flex-start; }
+  .path-card strong { font-size: 12px; }
+  .path-card-overline, .path-status { font-size: 9px; }
+  .path-card-subtitle { display: none; }
+  .journey-aside, .map-layout .journey-aside { grid-template-columns: 1fr; }
+  .map-hero { min-height: 240px; padding: 22px; border-radius: 21px; }
+  .map-hero h1 { font-size: 30px; max-width: 290px; }
+  .map-hero p { position: relative; z-index: 2; max-width: 220px; font-size: 11px; }
+  .map-hero img { height: 215px; right: -40px; bottom: -27px; }
+  .map-hero-progress { position: relative; z-index: 2; max-width: 200px; }
+}
+
+@media (max-width: 380px) {
+  .topbar-title { max-width: 150px; line-height: 1.2; }
+  .topbar-reward { display: none; }
+  .journey-hero p { max-width: 205px; }
+  .hero-mascot { right: -55px; }
+  .path-card { padding: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-node, .path-card, .hero-button { transition: none; }
+}
+
