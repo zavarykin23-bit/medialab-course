@@ -71,3 +71,11 @@ test('XP миссии начисляется единожды и сохраня�
   assert.equal(progress.isBetter(4, 6, 2, 3), true);
   assert.equal(progress.isBetter(0, 6, undefined, undefined), true);
 });
+test('повреждённые данные и невозможные параметры отбрасываются', () => {
+  const p = progress.normalize({ version: 2, scores: { intro: 999, graphics: -1 }, scoreTotals: { intro: 6, graphics: 6 }, finalBest: '18', finalTotal: 18, labs: { sound: { frequency: Infinity, amplitude: '<script>', completed: 'yes' } } }, course);
+  assert.equal(Object.keys(p.scores).length, 0);
+  assert.equal(p.finalBest, null);
+  assert.equal(p.labs.sound.frequency, 220);
+  assert.equal(p.labs.sound.amplitude, 70);
+  assert.equal(p.labs.sound.completed, false);
+});
