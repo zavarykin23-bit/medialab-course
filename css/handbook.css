@@ -98,3 +98,37 @@
 }
 .hb-edition { max-width: 840px; margin: auto; }
 .hb-print-chapter { margin-top: 40px; }
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @top-left { content: "МедиаЛаб"; font: 9pt "Segoe UI", sans-serif; color: #655572; }
+  @top-right { content: "Мультимедийные технологии"; font: 9pt "Segoe UI", sans-serif; color: #655572; }
+  @bottom-center { content: counter(page); font: 10pt "Segoe UI", sans-serif; color: #655572; }
+}
+@media print {
+  body:has(.hb-edition), body:has(.hb-edition) .workspace { background: white; }
+  .app-shell:has(.hb-edition), .workspace:has(.hb-edition), .main-content:has(.hb-edition) { display: block; margin: 0; padding: 0; width: auto; }
+  .app-shell:has(.hb-edition) :is(.sidebar,.topbar,.footer) { display: none; }
+  .hb-edition { max-width: none; }
+  .hb-edition .hb-reading, .hb-print-index { font-family: Georgia, "Times New Roman", serif; font-size: 12pt; line-height: 1.45; color: #25212c; }
+  .hb-edition :is(h1,h2,h3,small,figcaption) { font-family: "Segoe UI", sans-serif; }
+  .hb-print-title { margin: 12mm 0 9mm; }
+  .hb-print-index li { margin-bottom: 2mm; }
+  .hb-edition .hb-print-name { font-size: 24pt; margin-top: 0; }
+  .hb-print-chapter { break-before: page; margin: 0; }
+  .hb-print-chapter > small { margin: 0 0 2mm; }
+  .hb-edition .hb-print-lead { color: #483954; font-style: italic; }
+  .hb-edition .hb-section { padding: 0; border: 0; }
+  .hb-edition .hb-section-heading { display: block; break-after: avoid; }
+  .hb-edition h2, .hb-edition h3 { break-after: avoid; margin: 5mm 0 2mm; }
+  .hb-edition .hb-print-chapter h3 { font-size: 15pt; }
+  .hb-edition p { margin: 0 0 2.8mm; orphans: 3; widows: 3; }
+  .hb-edition .hb-example { padding: 0; margin: 0; background: white; border: none; }
+  .hb-edition .hb-example ol { margin: 2mm 0 3mm; }
+  .hb-edition .hb-example li { margin: 0 0 2mm; }
+  .hb-edition .hb-figure { width: 74%; margin: 3mm auto; break-inside: avoid; }
+  .hb-edition .hb-sources { font-size: 11pt; }
+  .hb-edition .hb-sources a::after { content: attr(href); display: block; font-size: 8pt; color: #665971; overflow-wrap: anywhere; }
+  .hb-edition .hb-sources li { break-inside: avoid; }
+  .hb-edition .hb-printed-qa { break-inside: avoid; }
+}
