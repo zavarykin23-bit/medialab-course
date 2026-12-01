@@ -59,3 +59,12 @@ body { background: #fcfbff; }
 .orbit-a { width: 205px; height: 205px; right: 28px; bottom: -20px; }
 .orbit-b { width: 100px; height: 100px; right: 177px; top: 48px; }
 
+/* Достижения */
+.reward-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 19px 0 36px; }
+.reward-item { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 80px; border: 1px solid #eee8fa; border-bottom: 3px solid #e7dcfb; border-radius: 18px; background: #fff; padding: 13px 17px; box-shadow: 0 6px 18px #51499c09; }
+.reward-emoji { flex: none; display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; background: #f0ebff; color: #8067d8; font-size: 23px; font-weight: 900; }
+.reward-item:nth-child(2) .reward-emoji { background: #fff3e4; color: #e5a247; }
+.reward-item:nth-child(3) .reward-emoji { background: #eaf9f5; }
+.reward-item strong { display: block; color: var(--ink); font-size: 17px; letter-spacing: -.4px; white-space: nowrap; }
+.reward-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+
