@@ -75,6 +75,7 @@
           <a href="#/lessons" class="nav-link ${active === "lessons" ? "active" : ""}" ${active === "lessons" ? 'aria-current="page"' : ""}>${icon("map")}<span>Мой путь</span><span class="nav-count">${count}/${totalLessons}</span></a>
           <a href="#/final" class="nav-link ${active === "final" ? "active" : ""}" ${active === "final" ? 'aria-current="page"' : ""}>${icon("trophy")}<span>Финал</span></a>
           <a href="#/media" class="nav-link ${active === "media" ? "active" : ""}" ${active === "media" ? 'aria-current="page"' : ""}>${icon("book")}<span>Медиатека</span></a>
+          <a href="#/handbook" class="nav-link ${active === "handbook" ? "active" : ""}" ${active === "handbook" ? 'aria-current="page"' : ""}>${icon("bookmark")}<span>Справочник</span></a>
         </nav>
         <div class="sidebar-bottom"><div class="level-badge"><span class="level-icon">${icon("bolt")}</span><span><strong>Уровень ${level()}</strong><small>${totalXp} XP собрано</small></span></div><div class="mini-progress"><span style="width:${totalXp % 100}%"></span></div><p>До следующего уровня: ${100 - totalXp % 100} XP</p></div>
       </aside>
@@ -140,6 +141,7 @@
     return shell(`<a class="back-link" href="#/lessons">← Назад в студию</a><div class="lesson-header"><span class="lesson-icon big ${lesson.accent}">${escapeHtml(lesson.icon)}</span><div><span class="eyebrow purple">УРОК ${String(lesson.number).padStart(2, "0")} · ${lesson.duration} МИНУТ</span><h1>${escapeHtml(lesson.title)}</h1><p>${escapeHtml(lesson.subtitle)}</p></div></div>
       <div class="lesson-steps" aria-label="Этапы урока"><span>01 · Игровая миссия ${missionDone ? "✓" : ""}</span><span>02 · Открытие</span><span>03 · Проверка знаний</span></div>
       ${window.MediaMissions.render(lesson.id, progress.labs[lesson.id])}
+      <a class="hb-lesson-link" href="#/handbook/${lesson.id}">${icon("book")} <span>Читать главу «${escapeHtml(lesson.title)}»</span><span aria-hidden="true">→</span></a>
       <details class="lesson-reference"><summary>📖 Справочник Нихи — почему это работает?</summary><div class="goal-box">${icon("book")}<div><strong>Что ты узнаешь</strong><span>${escapeHtml(lesson.goal)}</span></div></div><div class="theory-list">${theory}</div>${window.CourseMedia.lesson(lesson.id)}</details>
       <div class="lesson-cta"><div><strong>${session ? "Проверка уже начата" : canTest ? "Закрепим открытие?" : "Сначала выполни миссию"}</strong><span>${canTest ? `${lesson.questions.length} вопросов · выбор, сопоставление и несколько ответов` : "Экспериментируй, затем нажми «Проверить миссию»"}</span></div><button class="button button-primary" type="button" data-action="${session ? "resume-quiz" : "start-lesson"}" data-id="${lesson.id}" ${canTest || session ? "" : "disabled"}>${session ? "Продолжить проверку" : done ? "Повторить проверку" : "Закрепить знания"} ${icon("arrow")}</button></div>`, "lessons");
   }
@@ -207,6 +209,14 @@
     const page = parts[0];
     if (page === "lessons") root.innerHTML = renderLessons();
     else if (page === "media") root.innerHTML = shell(window.CourseMedia.library(), "media");
+    else if (page === "handbook") {
+      const lesson = lessonById(parts[1]);
+      const content = parts[1] === "print" ? window.Handbook.printEdition()
+        : lesson ? window.Handbook.chapter(lesson, lessonUnlocked(lesson.number - 1))
+        : window.Handbook.catalog();
+      root.innerHTML = shell(content, "handbook");
+      window.Handbook.mount(root, lesson, parts[2]);
+    }
     else if (page === "lesson") root.innerHTML = renderLesson(lessonById(parts[1]) || course.lessons[0], parts[2] === "overview");
     else if (page === "result") root.innerHTML = renderResult(parts[1]);
     else if (page === "final") root.innerHTML = renderFinal(parts[1] === "overview");
@@ -214,6 +224,7 @@
     else root.innerHTML = renderHome();
     if (root.querySelector("#answer-form")) (root.querySelector(".feedback") || root.querySelector(".quiz-card h1"))?.focus({ preventScroll: true });
     document.title = `${page === "lesson" ? (lessonById(parts[1])?.title || "Урок") + " — " : ""}МедиаЛаб`;
+    if (page === "handbook") document.title = (lessonById(parts[1])?.title || "Учебный справочник") + " — МедиаЛаб";
     if (page === "lesson" && root.querySelector("#mission")) {
       const id = (lessonById(parts[1]) || course.lessons[0]).id;
       cleanupMission = window.MediaMissions.mount(root, id, progress.labs[id], state => {
