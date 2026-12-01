@@ -23,3 +23,17 @@ function header(kicker,title,subtitle) {
   return pill(80,55,kicker,370)+text(80,160,title,58,C.ink,750)+text(82,211,subtitle,25,C.muted)+text(1520,80,'МЕДИАЛАБ',19,C.purple,750,'text-anchor="end"');
 }
 function footer(label,number) { return line(80,824,1520,824)+text(80,862,label,19,C.muted)+text(1520,862,number,19,C.purple,700,'text-anchor="end"'); }
+function landscape(pixels=false) {
+  if (!pixels) return `<rect width="160" height="90" fill="#c4e9ef"/><circle cx="125" cy="22" r="11" fill="#ffc773"/><path d="M0 90 54 18 112 90Z" fill="#a78bd6"/><path d="M63 90 112 35 160 90Z" fill="#6b54ac"/><path d="m40 37 14-19 15 19-15-6Z" fill="#fcf9ff"/>`;
+  let s='';
+  for(let row=0;row<9;row++) for(let col=0;col<16;col++) {
+    const x=col*10+5,y=row*10+5;
+    let fill='#c4e9ef';
+    if((x-125)**2+(y-22)**2<121) fill='#ffc773';
+    if(y>=18+Math.abs(x-54)*(72/56)) fill='#a78bd6';
+    if(y>=35+Math.abs(x-112)*(55/49)) fill='#6b54ac';
+    if(x>=40&&x<=69&&y>=18+Math.abs(x-54)*1.3&&y<=37) fill='#fcf9ff';
+    s+=rect(col*10,row*10,10.05,10.05,fill,0);
+  }
+  return s;
+}
