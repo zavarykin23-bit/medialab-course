@@ -92,4 +92,8 @@
     const result = { url, bytes }; jpegCache.set(quality, result); return result;
   }
   function jpegBytes(q) { return jpeg(q).bytes; }
+  function wave(frequency, amplitude, reference = false) {
+    const points = Array.from({ length: 240 }, (_, i) => `${i * 2},${65 - Math.sin(i / 239 * Math.PI * 2 * frequency / 110) * amplitude * .6}`).join(" ");
+    return `<polyline points="${points}" fill="none" stroke="${reference ? "#b4aaca" : "#7956d8"}" stroke-width="${reference ? 2 : 3}" ${reference ? 'stroke-dasharray="5 6"' : ""}/>`;
+  }
 })();
