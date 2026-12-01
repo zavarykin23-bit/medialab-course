@@ -1,0 +1,33 @@
+/* Игровая студия: сцены экспериментов и инструменты. */
+.lesson-steps { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 20px; }
+.lesson-steps span { border-radius:99px; background:#eee8fc; color:#786499; padding:8px 12px; font-size:11px; font-weight:750; }
+.lesson-steps span:first-child { color:#fff; background:#8063d9; }
+.lab { overflow:hidden; border:1px solid #e5dbf5; border-bottom:5px solid #d9c9f0; border-radius:25px; background:#fff; box-shadow:0 15px 40px #5a40870b; margin-bottom:25px; }
+.lab-topline { display:flex; justify-content:space-between; gap:10px; padding:14px 24px; background:#f5efff; color:#8a72b4; font-size:10px; font-weight:850; letter-spacing:1.1px; }
+.lab-reward { color:#a97522; letter-spacing:0; }
+.lab-heading { display:flex; gap:15px; align-items:center; padding:27px 28px 15px; }
+.lab-heading h2 { color:#403054; font-size:clamp(23px,3vw,31px); line-height:1.15; letter-spacing:-.8px; margin:7px 0 0; }
+.lab-emblem { display:grid; place-items:center; flex:none; height:57px; width:57px; border-radius:18px; background:#efe6ff; color:#8760d3; font-size:29px; box-shadow:inset 0 -4px 0 #e1d2f8; }
+.lab-brief { display:flex; gap:13px; align-items:center; margin:0 28px 22px; padding:0 15px 0 0; border:1px solid #eee6f7; border-radius:16px; background:#fcfaff; overflow:hidden; }
+.lab-brief img { width:64px; height:90px; object-fit:cover; object-position:50% 10%; flex:none; }
+.lab-brief p { margin:10px 0; color:#81758f; font-size:12px; line-height:1.65; }
+.lab-brief strong { display:block; color:#7855b3; margin-bottom:3px; }
+.lab-workbench { margin:0 28px; border:1px solid #eae3f4; border-radius:18px; overflow:hidden; }
+.lab-preview { min-height:170px; padding:24px; background:radial-gradient(circle at 80% 10%,#fff0d3 0,transparent 40%),#f3eff9; }
+.lab-controls { padding:22px; background:#fff; }
+.lab-controls input[type=range] { width:100%; accent-color:#8662d4; min-height:28px; margin:4px 0 17px; cursor:pointer; }
+.lab-range { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; color:#736380; font-weight:700; }
+.lab-range output { color:#8055cb; background:#f2eafd; border-radius:7px; padding:4px 7px; min-width:58px; text-align:center; }
+.lab-select { display:grid; gap:8px; min-width:0; margin-bottom:12px; color:#746380; font-size:11px; font-weight:750; }
+.lab-select select { width:100%; min-height:44px; padding:8px 12px; border:1px solid #dfd3ef; border-bottom:3px solid #d6c8e6; border-radius:10px; background:#fcfaff; color:#654881; cursor:pointer; }
+.lab-control-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.lab-control-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.lab-observation { margin:18px 28px; padding-left:13px; border-left:3px solid #dfc68b; font-size:12px; line-height:1.65; color:#8c7a68; }
+.lab-actions { display:flex; justify-content:space-between; gap:16px; align-items:center; margin:22px 28px 26px; }
+.lab-actions > span { color:#82738e; font-size:11px; font-weight:700; line-height:1.8; }
+.lab-actions small { color:#aaa0b5; font-size:10px; font-weight:400; }
+.lab-feedback { margin:0 28px; border-radius:14px; padding:17px 20px; font-size:12px; line-height:1.7; }
+.lab-feedback:empty { display:none; }
+.lab-feedback.success { color:#297e68; background:#ebf8f1; border:1px solid #d1edde; animation:feedback-appear .35s ease-out; }
+.lab-feedback.retry { color:#92703d; background:#fff6e8; border:1px solid #f2dfba; }
+.lab-feedback ul { margin:9px 0; padding:0; list-style:none; }
