@@ -199,4 +199,28 @@
     return shell(`<a class="back-link" href="#/lessons">← Назад к карте курса</a><div class="result-card final-result">${nihiCompanion(passed ? "cheer" : "support", passed ? "Ты справился! Это большое достижение!" : "Я верю в тебя. Попробуем ещё раз?", "result")}<span class="result-icon ${passed ? "" : "retry"}">${icon(passed ? "trophy" : "book")}</span><span class="eyebrow purple">ИТОГИ КУРСА</span><h1>${passed ? "Курс успешно пройден!" : "Есть возможность улучшить результат"}</h1><p>${passed ? "Ты освоил основы мультимедийных технологий и успешно прошёл итоговую проверку." : "Повтори сложные темы и попробуй пройти тест ещё раз. Сохраняется лучший результат."}</p><div class="result-score"><strong>${progress.finalBest} / ${progress.finalTotal}</strong><span>лучший результат · ${Math.round(progress.finalBest / progress.finalTotal * 100)}% правильных ответов</span></div><div class="result-actions"><a class="button button-primary" href="#/final">Пройти тест ещё раз ${icon("arrow")}</a><a class="button button-outline" href="#/lessons">Открыть карту курса</a></div></div>`, "final");
   }
 
+  function render() {
+    if (cleanupMission) cleanupMission();
+    cleanupMission = null;
+    const parts = (location.hash || "#/home").replace(/^#\/?/, "").split("/");
+    const page = parts[0];
+    if (page === "lessons") root.innerHTML = renderLessons();
+    else if (page === "lesson") root.innerHTML = renderLesson(lessonById(parts[1]) || course.lessons[0], parts[2] === "overview");
+    else if (page === "result") root.innerHTML = renderResult(parts[1]);
+    else if (page === "final") root.innerHTML = renderFinal(parts[1] === "overview");
+    else if (page === "final-result") root.innerHTML = renderFinalResult();
+    else root.innerHTML = renderHome();
+    if (root.querySelector("#answer-form")) (root.querySelector(".feedback") || root.querySelector(".quiz-card h1"))?.focus({ preventScroll: true });
+    document.title = `${page === "lesson" ? (lessonById(parts[1])?.title || "Урок") + " — " : ""}МедиаЛаб`;
+    if (page === "lesson" && root.querySelector("#mission")) {
+      const id = (lessonById(parts[1]) || course.lessons[0]).id;
+      cleanupMission = window.MediaMissions.mount(root, id, progress.labs[id], state => {
+        const newlyCompleted = state.completed && !progress.labs[id]?.completed;
+        progress.labs[id] = state;
+        save();
+        if (newlyCompleted) render();
+      });
+    }
+  }
+
 })();
