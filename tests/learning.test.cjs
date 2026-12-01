@@ -79,3 +79,12 @@ test('повреждённые данные и невозможные парам
   assert.equal(p.labs.sound.amplitude, 70);
   assert.equal(p.labs.sound.completed, false);
 });
+test('попытка восстанавливается только при согласованных индексах и ответах', () => {
+  const session = { version: 2, kind: 'lesson', id: 'intro', step: 'quiz', questionIndex: 0, answers: [], feedback: null, selected: 1 };
+  assert.equal(progress.validSession(session, course), true);
+  assert.equal(progress.validSession({ ...session, version: 1 }, course), false);
+  assert.equal(progress.validSession({ ...session, answers: [1] }, course), false);
+  assert.equal(progress.validSession({ ...session, selected: 999 }, course), false);
+  assert.equal(progress.validSession({ ...session, answers: [1], feedback: { correct: true } }, course), true);
+  assert.equal(progress.validSession({ ...session, answers: [0], feedback: { correct: false } }, course), false);
+});
