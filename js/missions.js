@@ -33,4 +33,19 @@
     if (s.format === "flac") return 44100 * 16 * 2 * 60 / 8000 * .6;
     return s.bitrate * 60 / 8;
   }
+  function criteria(id, s) {
+    const item = (ok, text) => ({ ok: Boolean(ok), text });
+    switch (id) {
+      case "intro": return [item(s.text, "Есть текстовый заголовок"), item(s.image, "Добавлен пейзаж"), item(s.control && s.tried, "Кнопка переключения испытана в превью")];
+      case "graphics": return [item(s.zoom >= 300, "Масштаб не меньше 300%"), item(s.left === "raster", "Образец A — пиксели (растр)"), item(s.right === "vector", "Образец B — контуры (вектор)")];
+      case "images": return [item(s.photo === "JPEG", "Фото для публикации: JPEG"), item(s.sticker === "PNG", "Растровый стикер без потерь: PNG"), item(s.logo === "SVG", "Масштабируемый логотип: SVG")];
+      case "sound": return [item(Math.abs(s.frequency - 440) <= 20, "Частота от 420 до 460 Гц"), item(Math.abs(s.amplitude - 30) <= 5, "Амплитуда от 25 до 35%")];
+      case "audio-formats": return [item(["mp3", "aac"].includes(s.format), "Формат доставки MP3 или AAC"), item(s.bitrate >= 96, "Битрейт не ниже 96 кбит/с"), item(audioSize(s) <= 1000, "Размер не больше 1 000 КБ")];
+      case "video": return [item(s.fps >= 24, "Частота не меньше 24 FPS"), item(s.fps * 3 <= 90, "Всего не больше 90 кадров")];
+      case "codecs": return [item(s.container === "MP4", "MP4 — контейнер"), item(s.video === "H.264", "H.264 — видеокодек"), item(s.audio === "AAC", "AAC — аудиокодек")];
+      case "compression": return [item(s.quality >= 40, "Качество не ниже 40%"), item(jpegBytes(s.quality) <= jpegBytes(60), "JPEG укладывается в бюджет")];
+      case "animation": return [item(Math.abs(s.start - 10) <= 5, "В 0 с звезда слева: 5–15%"), item(Math.abs(s.middle - 50) <= 5, "В 1 с звезда по центру: 45–55%"), item(Math.abs(s.end - 90) <= 5, "В 2 с звезда справа: 85–95%")];
+      default: return [];
+    }
+  }
 })();
