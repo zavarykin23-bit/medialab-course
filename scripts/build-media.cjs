@@ -110,3 +110,16 @@ async function video(name,scene) {
   encoder.stdin.end(); await completion;
   console.log('Rendered '+name+' (6 s, 30 fps, 1280×720)');
 }
+async function main() {
+  await still('cover',cover(),1920);
+  await still('raster-vector',rasterVector(),1600);
+  await still('keyframes',keyframes(),1600);
+  await png('raster-vector-poster.png',rasterVector(1,true),1280);
+  await png('keyframes-poster.png',keyframes(0,true),1280);
+  if(!process.argv.includes('--stills')) {
+    await video('raster-vector-zoom', t=>{const p=Math.max(0,Math.min(1,(t-1)/3));return rasterVector(1+4*(p*p*(3-2*p)),true);});
+    await video('keyframes-motion',t=>keyframes(Math.max(0,Math.min(2,t-1)),true));
+  }
+  console.log('Media saved in '+OUT);
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
