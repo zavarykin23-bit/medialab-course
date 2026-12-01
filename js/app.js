@@ -63,4 +63,22 @@
     else location.hash = hash;
   }
 
+  function shell(content, active) {
+    const count = completedCount();
+    const totalXp = xp();
+    return `<div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#/home" aria-label="МедиаЛаб — главная"><span class="brand-mark">✦</span><span>медиа<span class="brand-accent">лаб</span><small>УЧИСЬ И СОЗДАВАЙ</small></span></a>
+        <div class="sidebar-label">ТВОЁ ПРОСТРАНСТВО</div>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#/home" class="nav-link ${active === "home" ? "active" : ""}" ${active === "home" ? 'aria-current="page"' : ""}>${icon("home")}<span>Главная</span></a>
+          <a href="#/lessons" class="nav-link ${active === "lessons" ? "active" : ""}" ${active === "lessons" ? 'aria-current="page"' : ""}>${icon("map")}<span>Мой путь</span><span class="nav-count">${count}/${totalLessons}</span></a>
+          <a href="#/final" class="nav-link ${active === "final" ? "active" : ""}" ${active === "final" ? 'aria-current="page"' : ""}>${icon("trophy")}<span>Финал</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="level-badge"><span class="level-icon">${icon("bolt")}</span><span><strong>Уровень ${level()}</strong><small>${totalXp} XP собрано</small></span></div><div class="mini-progress"><span style="width:${totalXp % 100}%"></span></div><p>До следующего уровня: ${100 - totalXp % 100} XP</p></div>
+      </aside>
+      <div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">КУРС · ВАРИАНТ №25</span><span>Мультимедийные технологии</span></div><div class="topbar-right"><span class="topbar-reward">${icon("bolt")} ${totalXp} XP</span><span class="topbar-progress">${icon("trophy")} ${completionPercent()}%</span><span class="avatar" aria-label="Уровень ${level()}">${level()}</span></div></header><main id="main-content" class="main-content">${content}</main><footer class="footer">МедиаЛаб · Курсовой проект · Вариант №25</footer></div>
+    </div>`;
+  }
+
 })();
