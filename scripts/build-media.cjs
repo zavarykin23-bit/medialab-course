@@ -16,3 +16,10 @@ const line = (x1,y1,x2,y2,stroke='#e4dbf2',width=2,extra='') => `<line x1="${x1}
 const circle = (x,y,r,fill,extra='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
 const star = (x,y,size,color=C.gold) => `<path d="M0 -1 .24 -.24 1 0 .24 .24 0 1 -.24 .24 -1 0 -.24 -.24Z" fill="${color}" transform="translate(${x} ${y}) scale(${size})"/>`;
 const pill = (x,y,label,width=225) => rect(x,y,width,40,'#eee5fc',20)+text(x+20,y+27,label,17,C.purple,650);
+function svg(title, body, w=1600, h=900) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title"><title id="title">${e(title)}</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f9f5ff"/><stop offset="1" stop-color="#f4effb"/></linearGradient><linearGradient id="violet" x2="1" y2="1"><stop stop-color="#9270df"/><stop offset="1" stop-color="#5b3ea9"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4e9ef"/><stop offset="1" stop-color="#e9e1f7"/></linearGradient></defs>${rect(0,0,w,h,'url(#bg)',0)}${body}</svg>`;
+}
+function header(kicker,title,subtitle) {
+  return pill(80,55,kicker,370)+text(80,160,title,58,C.ink,750)+text(82,211,subtitle,25,C.muted)+text(1520,80,'МЕДИАЛАБ',19,C.purple,750,'text-anchor="end"');
+}
+function footer(label,number) { return line(80,824,1520,824)+text(80,862,label,19,C.muted)+text(1520,862,number,19,C.purple,700,'text-anchor="end"'); }
