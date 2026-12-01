@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка игровых лабораторий</title>
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/redesign.css"><link rel="stylesheet" href="../css/missions.css">
+<style>body{padding:20px}main{max-width:850px;margin:20px auto}nav{display:flex;gap:8px;flex-wrap:wrap}#report{white-space:pre-wrap} .lab-brief img{display:none}</style>
+<h1>Проверка лабораторий</h1><p>Изолированный стенд: не читает и не изменяет прогресс пользователя.</p><button id="run">Проверить все сцены</button><pre id="report" role="status"></pre><nav id="nav"></nav><main id="stage"></main>
+<script src="../js/missions.js"></script><script>
+const stage = document.querySelector('#stage'), report = document.querySelector('#report');
+let cleanup = () => {};
+const states = {};
+function show(id) { cleanup(); stage.innerHTML = MediaMissions.render(id, states[id]).replaceAll('src="assets/', 'src="../assets/'); cleanup = MediaMissions.mount(stage, id, states[id], s => states[id] = s); }
+for (const [id, def] of Object.entries(MediaMissions.definitions)) { const b = document.createElement('button'); b.textContent = def.title; b.onclick = () => show(id); document.querySelector('#nav').append(b); }
+document.querySelector('#run').onclick = () => {
+  const lines = [];
+  for (const id of Object.keys(MediaMissions.definitions)) {
+    try { show(id); if (!stage.querySelector('[data-command="check"]')) throw Error('Нет проверки'); lines.push('✓ ' + id + ': рендер, подключение, очистка'); }
+    catch(e) { lines.push('ОШИБКА ' + id + ': ' + e.message); }
+  }
+  for (const [q, expected] of [[5,false],[40,true],[60,true],[95,false]]) {
+    const actual = MediaMissions.criteria('compression', {quality:q}).every(c=>c.ok);
+    lines.push((actual === expected ? '✓' : 'ОШИБКА') + ' JPEG ' + q + '%: ' + actual);
+  }
+  report.textContent = lines.join('\n'); show('intro');
+};
+show('intro');
+</script></html>
