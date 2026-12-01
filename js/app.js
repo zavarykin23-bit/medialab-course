@@ -23,4 +23,9 @@
     }
   }
 
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(progress)); }
+    catch { /* Приложение остаётся доступным, если хранилище браузера отключено. */ }
+  }
+
 })();
