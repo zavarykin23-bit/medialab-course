@@ -81,4 +81,13 @@
     </div>`;
   }
 
+  function progressBar(value, label = "Прогресс") {
+    return `<div class="progress-track" role="progressbar" aria-label="${escapeHtml(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width:${value}%"></span></div>`;
+  }
+
+  function nihiCompanion(mood, message, variant = "quiz") {
+    const safeMood = Object.hasOwn(nihiImages, mood) ? mood : "idle";
+    return `<figure class="nihi-companion nihi-${safeMood} nihi-${variant}"><div class="nihi-stage"><span class="nihi-glow" aria-hidden="true"></span><img src="${nihiImages[safeMood]}" alt="Нихи — аниме-наставница в тёмном берете и кожаной куртке" width="220" height="330"><span class="nihi-star nihi-star-one" aria-hidden="true">✦</span><span class="nihi-star nihi-star-two" aria-hidden="true">✧</span></div><figcaption role="status" aria-live="polite"><strong>Нихи</strong><span>${escapeHtml(message)}</span></figcaption></figure>`;
+  }
+
 })();
