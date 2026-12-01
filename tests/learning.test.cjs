@@ -23,3 +23,21 @@ test('9 уроков по 6 вопросов, финал 18: ответы вал
     }
   }
 });
+test('миссии требуют выполнения всех условий, начальные состояния не побеждают', () => {
+  const solutions = {
+    intro: { text: true, image: true, control: true, tried: true }, graphics: { zoom: 300, left: 'raster', right: 'vector' },
+    images: { photo: 'JPEG', sticker: 'PNG', logo: 'SVG' }, sound: { frequency: 440, amplitude: 30 },
+    'audio-formats': { format: 'mp3', bitrate: 128 }, video: { fps: 30 }, codecs: { container: 'MP4', video: 'H.264', audio: 'AAC' },
+    animation: { start: 10, middle: 50, end: 90 }
+  };
+  for (const [id, solution] of Object.entries(solutions)) {
+    assert.equal(missions.criteria(id, missions.normalize(id, null)).every(c => c.ok), false, id);
+    assert.equal(missions.criteria(id, missions.normalize(id, solution)).every(c => c.ok), true, id);
+  }
+  assert.equal(missions.criteria('video', { fps: 31 }).every(c => c.ok), false);
+  assert.equal(missions.criteria('video', { fps: 23 }).every(c => c.ok), false);
+  assert.equal(missions.criteria('sound', { frequency: 480, amplitude: 30 }).every(c => c.ok), false);
+  assert.equal(missions.audioSize({ format: 'mp3', bitrate: 128 }), 960);
+  assert.equal(missions.criteria('audio-formats', { format: 'mp3', bitrate: 64 }).every(c => c.ok), false);
+  assert.equal(missions.criteria('audio-formats', { format: 'aac', bitrate: 144 }).every(c => c.ok), false);
+});
