@@ -12,3 +12,4 @@
 .lesson-media { margin-bottom:22px; }
 .lesson-media h3 { color:#705184; font-size:17px; }
 .lesson-media .text-link { margin:8px 0; }
+@media(max-width:850px) { .media-library-grid { grid-template-columns:1fr; } }
