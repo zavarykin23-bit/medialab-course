@@ -131,3 +131,15 @@ a.path-step:hover .path-card { transform: translateY(-2px); border-color: #c9b7f
 .path-finale .path-node { background: #eca955; border-color: #fff2d8; border-bottom-color: #ce8732; font-size: 28px; }
 .path-finale .path-step.locked .path-node { background: #ddd8e9; border-color: #f5f3f9; border-bottom-color: #c7c0d6; }
 
+/* Карта курса */
+.map-hero { min-height: 245px; display: flex; justify-content: space-between; padding: 31px 38px; margin-bottom: 30px; }
+.map-hero > div { position: relative; z-index: 1; max-width: 560px; }
+.map-hero h1 { font-size: 37px; margin: 15px 0 8px; }
+.map-hero p { margin-bottom: 12px; }
+.map-hero img { position: absolute; height: 275px; width: auto; right: 35px; bottom: -47px; z-index: 1; object-fit: contain; filter: drop-shadow(0 10px 12px #4732873b); }
+.map-hero-progress { max-width: 330px; }
+.map-hero-progress strong { display: block; color: #fff; font-size: 11px; margin-bottom: 8px; }
+.map-hero-progress .progress-track { background: #ffffff50; }
+.map-hero-progress .progress-track span { background: #ffe3a4; }
+.map-layout .reset-button { margin: 0 auto; }
+
