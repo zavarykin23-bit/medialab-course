@@ -40,3 +40,26 @@ function landscape(pixels=false) {
 function panelScene(x,y,w,h,zoom,pixels,key) {
   return `<defs><clipPath id="${key}">${rect(x,y,w,h,'#fff',17)}</clipPath></defs><g clip-path="url(#${key})"><g transform="translate(${x+w/2} ${y+h/2}) scale(${w/160*zoom} ${h/90*zoom}) translate(-80 -45)">${landscape(pixels)}</g></g>`;
 }
+function cover() {
+  let b=circle(1620,170,370,'#e9dff8')+circle(1650,920,490,'#eee5f8');
+  b+=rect(90,76,50,50,'url(#violet)',15)+star(115,101,16,'#fff')+text(158,112,'медиалаб',38,C.ink,750)+text(90,207,'ИНТЕРАКТИВНОЕ УЧЕБНОЕ ПОСОБИЕ',20,C.purple,700,'letter-spacing="3"');
+  b+=text(86,374,'Мультимедийные',88,C.ink,750)+text(86,475,'технологии',88,C.purple,750);
+  b+=text(92,562,'От первого пикселя —',33,C.muted)+text(92,610,'к собственному цифровому миру.',33,C.muted);
+  [['ГРАФИКА',156],['ЗВУК',124],['ВИДЕО',133],['АНИМАЦИЯ',183]].reduce((x,[label,width])=>{b+=pill(x,689,label,width); return x+width+12;},90);
+  b+=rect(90,816,695,120,'#fff',25)+star(132,874,21,C.gold)+text(180,861,'Исследуй. Создавай. Понимай.',27,C.ink,700)+text(180,906,'9 тем • игровые миссии • практические открытия',20,C.muted);
+  // A vector editing workspace surrounded by media tools.
+  b+=rect(1014,297,778,492,'#dbceed',34)+rect(997,277,778,492,'#fff',34)+rect(997,277,778,69,'#efe7fb',34)+rect(997,320,778,26,'#efe7fb',0);
+  [1036,1062,1088].forEach((x,i)=>b+=circle(x,313,7,['#c49ce2','#e6c080','#92cdbd'][i]));
+  b+=text(1131,321,'Твоя медиастудия',21,C.muted,650);
+  b+=panelScene(1030,370,441,264,1,false,'coverScene');
+  b+=rect(1495,370,246,264,'#f7f2fc',17)+text(1517,408,'Аудиодорожка',18,C.muted,650);
+  for(let i=0;i<15;i++){const h=20+Math.abs(Math.sin(i*1.7))*100; b+=rect(1518+i*14,500-h/2,8,h,i%3===0?C.mint:C.lilac,4);}
+  b+=circle(1617,585,23,C.purple)+`<path d="m1611 574 17 11-17 11Z" fill="#fff"/>`;
+  b+=line(1042,698,1717,698,'#e1d5ef',7);
+  [1071,1247,1430,1696].forEach((x,i)=>{b+=rect(x-12,686,24,24,i===2?C.gold:C.purple,5,`transform="rotate(45 ${x} 698)"`)});
+  b+=line(1430,654,1430,735,C.gold,4)+text(1040,743,'00:00',14,C.muted)+text(1665,743,'00:06',14,C.muted);
+  b+=`<g transform="rotate(-10 1088 192)">${rect(978,123,240,136,'url(#violet)',26)}${text(1005,165,'ВЕКТОР',16,'#e3d6fa',700)}<path d="M1010 219Q1083 135 1165 209" fill="none" stroke="#fff" stroke-width="5"/>${[1010,1165].map(x=>rect(x-7,202,14,14,C.gold,3)).join('')}</g>`;
+  b+=`<g transform="rotate(9 1660 844)">${rect(1539,784,256,155,'#fff',26)}${circle(1667,851,42,'#e7dbf7')}<path d="m1657 827 34 24-34 24Z" fill="${C.purple}"/>${text(1570,915,'ДВИЖЕНИЕ',17,C.muted,650)}</g>`;
+  b+=star(1811,445,26,C.gold)+star(938,655,19,C.mint)+circle(1280,195,11,C.mint)+text(92,1018,'МУЛЬТИМЕДИЙНЫЕ ТЕХНОЛОГИИ  /  ВАРИАНТ №25',17,C.muted,600,'letter-spacing="1.5"');
+  return svg('Мультимедийные технологии — заставка учебного пособия МедиаЛаб',b,1920,1080);
+}
