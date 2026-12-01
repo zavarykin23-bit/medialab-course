@@ -43,4 +43,8 @@
   function isBetter(score, total, previous, previousTotal) {
     return previous === undefined || previous === null || score * previousTotal > previous * total || (score * previousTotal === previous * total && total >= previousTotal);
   }
+  function xp(progress) {
+    return Object.values(progress.scores).reduce((sum, score) => sum + 20 + score * 10, 0) + Object.values(progress.labs).filter(l => l.completed).length * 30 + (progress.finalBest !== null && progress.finalBest >= Math.ceil(progress.finalTotal * .8) ? 50 : 0);
+  }
+  window.MediaProgress = { normalize, validSession, isCorrect, isBetter, xp };
 })();
