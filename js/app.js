@@ -232,4 +232,31 @@
     window.scrollTo(0, 0);
   }
 
+  function submitAnswer() {
+    const session = progress.session;
+    if (!session || session.feedback) return;
+    const questions = session.kind === "final" ? course.finalQuestions : lessonById(session.id).questions;
+    const question = questions[session.questionIndex];
+    const form = document.getElementById("answer-form");
+    const message = document.getElementById("form-message");
+    let selected;
+    if (question.type === "choice") {
+      const checked = form.querySelector('input[name="answer"]:checked');
+      if (!checked) { message.textContent = "Выбери один ответ."; return; }
+      selected = Number(checked.value);
+    } else if (question.type === "multi") {
+      selected = Array.from(form.querySelectorAll('input[name="answer"]:checked'), input => Number(input.value));
+      if (!selected.length) { message.textContent = "Выбери хотя бы один ответ."; return; }
+    } else {
+      selected = Array.from(form.querySelectorAll("[data-match]"), (select) => select.value);
+      if (selected.some((value) => !value)) { message.textContent = "Заполни все соответствия."; return; }
+    }
+    const correct = window.MediaProgress.isCorrect(question, selected);
+    session.selected = selected;
+    session.answers.push(correct ? 1 : 0);
+    session.feedback = { correct };
+    save();
+    render();
+  }
+
 })();
