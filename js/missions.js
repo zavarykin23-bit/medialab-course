@@ -66,4 +66,8 @@
     if (id === "compression") return range("quality", "Качество JPEG", 5, 95, 5, s.quality, "%");
     return `<div class="lab-keyframes">${[["start", "◆ 0 секунд"], ["middle", "◆ 1 секунда"], ["end", "◆ 2 секунды"]].map(([k, label]) => `<div>${range(k, label, 0, 100, 5, s[k], "%")}</div>`).join("")}</div>${range("time", "Просмотр времени", 0, 2000, 100, s.time, " мс")}<button class="button button-outline" data-command="play">▶ Оживить звезду</button>`;
   }
+  function landscape(night = false) {
+    return `<svg viewBox="0 0 240 150" role="img" aria-label="Пейзаж ${night ? "ночью" : "днём"}"><rect width="240" height="150" fill="${night ? "#272b60" : "#c8eaf3"}"/><circle cx="180" cy="35" r="19" fill="${night ? "#f3efff" : "#ffcd77"}"/><path d="M0 150 78 38 160 150Z" fill="#a991e3"/><path d="M70 150 163 67 240 150Z" fill="#6d5abd"/><path d="M52 75 78 38 105 75 78 64Z" fill="#fff7ee"/></svg>`;
+  }
+  let jpegSource;
 })();
