@@ -46,3 +46,18 @@ test('мультивыбор отклоняет лишние, повторные
   assert.equal(progress.isCorrect(q, [3, 0, 1]), true);
   for (const selection of [[0, 1], [0, 1, 2, 3], [0, 0, 1], ['0', '1', '3']]) assert.equal(progress.isCorrect(q, selection), false);
 });
+test('миграция сохраняет старые баллы, знаменатели и открытые темы', () => {
+  const old = { scores: { intro: 3, graphics: 2, images: 3 }, finalBest: null, session: { step: 'quiz' } };
+  const saved = progress.normalize(old, course);
+  assert.equal(progress.xp(saved), 140);
+  assert.deepEqual(clone(saved.scoreTotals), { intro: 3, graphics: 3, images: 3 });
+  assert.equal(saved.session, null);
+  assert.deepEqual(clone(progress.normalize(saved, course)), clone(saved));
+  const final = progress.normalize({ scores: {}, finalBest: 8 }, course);
+  assert.equal(final.finalTotal, 10);
+  assert.equal(progress.xp(final), 50);
+  final.finalTotal = 18; final.finalBest = 14;
+  assert.equal(progress.xp(final), 0);
+  final.finalBest = 15;
+  assert.equal(progress.xp(final), 50);
+});
