@@ -91,3 +91,5 @@ function keyframes(seconds=1,moving=false) {
   b+=footer(moving?'Промежуточные положения вычисляются автоматически.':'При линейной интерполяции за половину времени пройдена половина пути.','02 / АНИМАЦИЯ');
   return svg('Ключевые кадры и линейная интерполяция',b);
 }
+async function png(name,source,width) { await sharp(Buffer.from(source)).resize({width}).png().toFile(path.join(OUT,name)); }
+async function still(name,source,width) { fs.writeFileSync(path.join(OUT,name+'.svg'),source); await png(name+'.png',source,width); }
