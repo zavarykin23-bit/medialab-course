@@ -259,4 +259,31 @@
     render();
   }
 
+  function nextQuestion() {
+    const session = progress.session;
+    if (!session || !session.feedback) return;
+    const questions = session.kind === "final" ? course.finalQuestions : lessonById(session.id).questions;
+    if (session.questionIndex < questions.length - 1) {
+      session.questionIndex += 1;
+      session.feedback = null;
+      session.selected = null;
+      save();
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    const score = session.answers.reduce((sum, value) => sum + value, 0);
+    const kind = session.kind;
+    const id = session.id;
+    if (kind === "final") {
+      if (window.MediaProgress.isBetter(score, questions.length, progress.finalBest, progress.finalTotal)) { progress.finalBest = score; progress.finalTotal = questions.length; }
+    } else if (window.MediaProgress.isBetter(score, questions.length, progress.scores[id], progress.scoreTotals[id])) {
+      progress.scores[id] = score; progress.scoreTotals[id] = questions.length;
+    }
+    progress.session = null;
+    save();
+    navigate(kind === "final" ? "#/final-result" : `#/result/${id}`);
+    window.scrollTo(0, 0);
+  }
+
 })();
