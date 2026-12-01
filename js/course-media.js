@@ -13,4 +13,9 @@
   function video(item, downloads=false) {
     return `<figure class="course-video"><video controls playsinline preload="none" poster="${base+item.poster}.png" width="1280" height="720" aria-label="${item.title} — учебная анимация, 6 секунд"><source src="${base+item.video}.mp4" type="video/mp4">Ваш браузер не воспроизводит это видео. <a href="${base+item.video}.mp4">Скачать MP4</a></video><figcaption><strong>Анимация · 6 секунд · без звука</strong>${item.videoNote}</figcaption>${downloads ? `<div class="media-downloads"><a href="${base+item.video}.mp4" download>Скачать MP4 · 720p</a></div>` : ''}</figure>`;
   }
+  function lesson(id) {
+    const item = id === 'intro' ? entries.cover : entries[id];
+    if (!item) return '';
+    return `<section class="lesson-media" aria-label="Иллюстрации и анимации к теории"><h3>Посмотри, как это устроено</h3>${picture(item)}${item.video ? video(item) : ''}<a class="text-link" href="#/media">Открыть всю медиатеку →</a></section>`;
+  }
 })();
