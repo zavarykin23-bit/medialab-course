@@ -16,4 +16,16 @@
   const choices = { left: ["", "raster", "vector"], right: ["", "raster", "vector"], photo: ["", "JPEG", "PNG", "GIF", "SVG"], sticker: ["", "JPEG", "PNG", "GIF", "SVG"], logo: ["", "JPEG", "PNG", "GIF", "SVG"], format: ["wav", "flac", "mp3", "aac"], container: ["", "MP4", "H.264", "AAC"], video: ["", "MP4", "H.264", "AAC"], audio: ["", "MP4", "H.264", "AAC"] };
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+  function normalize(id, saved) {
+    const d = definitions[id];
+    if (!d) return null;
+    const state = { ...d.defaults, completed: saved?.completed === true };
+    for (const [key, fallback] of Object.entries(d.defaults)) {
+      const value = saved?.[key];
+      if (typeof fallback === "boolean" && typeof value === "boolean") state[key] = value;
+      else if (typeof fallback === "number" && Number.isFinite(value) && value >= ranges[key][0] && value <= ranges[key][1]) state[key] = Math.round(value);
+      else if (typeof fallback === "string" && choices[key].includes(value)) state[key] = value;
+    }
+    return state;
+  }
 })();
