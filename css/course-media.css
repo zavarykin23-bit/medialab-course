@@ -7,3 +7,5 @@
 .course-picture>a { display:block; }
 .course-picture figcaption,.course-video figcaption { padding:15px 18px; color:#796589; font-size:12px; line-height:1.7; }
 .course-video figcaption strong { display:block; margin-bottom:5px; color:#62477b; }
+.media-downloads { display:flex; flex-wrap:wrap; gap:15px; padding:0 18px 17px; }
+.media-downloads a { color:#7651c8; font-size:12px; font-weight:750; text-decoration:underline; text-underline-offset:4px; }
