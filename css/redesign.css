@@ -241,3 +241,54 @@ a.path-step:hover .path-card { transform: translateY(-2px); border-color: #c9b7f
   .path-node, .path-card, .hero-button { transition: none; }
 }
 
+/* Нихи: отдельные позы и реакции в учебном потоке */
+.hero-mascot-wrap { animation: nihi-appear .7s cubic-bezier(.2,.9,.2,1) both; }
+.hero-mascot-wrap .hero-mascot { height: 460px; right: -43px; bottom: -151px; transform-origin: 52% 78%; animation: nihi-wave 4.8s ease-in-out infinite; }
+.journey-hero:hover .hero-mascot-wrap .hero-mascot { animation: nihi-greet .75s ease-in-out both; }
+.hero-nihi-star { position: absolute; z-index: 2; right: 26px; bottom: 48px; color: #ffe4ab; font-size: 26px; animation: nihi-sparkle 2.7s ease-in-out infinite; }
+.mascot-name { right: 185px; top: 25px; white-space: nowrap; animation: nihi-bubble 4.8s ease-in-out infinite; }
+.map-hero .nihi-map-image { height: 400px; right: 3px; bottom: -167px; transform-origin: 50% 75%; animation: nihi-wave 5.5s ease-in-out infinite; }
+.map-hero:hover .nihi-map-image { animation: nihi-greet .75s ease-in-out both; }
+.nihi-map-spark { position: absolute; z-index: 2; right: 35px; top: 52px; color: #ffe2a7; font-size: 25px; animation: nihi-sparkle 3s ease-in-out infinite; }
+
+.quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 226px; align-items: start; gap: 20px; }
+.quiz-layout .quiz-card { min-width: 0; }
+.nihi-companion { position: relative; overflow: hidden; margin: 26px 0 0; min-width: 0; border: 1px solid #e9e0f7; border-bottom: 4px solid #e1d2f4; border-radius: 22px; background: linear-gradient(155deg, #f7f0ff 0%, #eee4ff 100%); box-shadow: 0 10px 25px #6450ac12; animation: nihi-appear .4s ease-out both; }
+.nihi-stage { position: relative; display: grid; place-items: end center; height: 278px; overflow: hidden; }
+.nihi-glow { position: absolute; width: 175px; height: 175px; left: calc(50% - 87px); bottom: 16px; border-radius: 50%; background: #d7c4f5; filter: blur(2px); }
+.nihi-stage img { position: relative; z-index: 1; width: auto; height: 365px; max-width: none; margin-bottom: -100px; object-fit: contain; transform-origin: 50% 77%; filter: drop-shadow(0 9px 10px #4e397631); }
+.nihi-companion figcaption { position: relative; z-index: 2; display: grid; gap: 4px; min-height: 79px; margin: 0 11px 11px; border: 1px solid #e4d7f5; border-radius: 14px; background: #fff; padding: 11px 12px; box-shadow: 0 5px 14px #54418615; }
+.nihi-companion figcaption strong { color: #6b50c4; font-size: 12px; }
+.nihi-companion figcaption span { color: #77708f; font-size: 11px; line-height: 1.35; }
+.nihi-star { position: absolute; z-index: 2; color: #e5ae58; font-size: 25px; opacity: 0; }
+.nihi-star-one { left: 20px; top: 62px; }
+.nihi-star-two { right: 19px; top: 22px; }
+.nihi-idle .nihi-stage img { animation: nihi-breathe 3.8s ease-in-out infinite; }
+.nihi-think .nihi-stage img { animation: nihi-ponder 3.8s ease-in-out infinite; }
+.nihi-cheer .nihi-stage img { animation: nihi-jump 1.35s cubic-bezier(.28,.7,.38,1) infinite; }
+.nihi-support .nihi-stage img { animation: nihi-comfort 4s ease-in-out infinite; }
+.nihi-companion:hover .nihi-stage img { animation: nihi-greet .75s ease-in-out both; }
+.nihi-cheer .nihi-star { animation: nihi-sparkle 1.45s ease-in-out infinite; }
+.nihi-cheer .nihi-star-two { animation-delay: .55s; }
+.nihi-support { background: linear-gradient(155deg, #fff5f1 0%, #f4e9f8 100%); }
+.nihi-support .nihi-glow { background: #f6d8d3; }
+.nihi-cheer { background: linear-gradient(155deg, #f9efff 0%, #fff5dd 100%); }
+.nihi-cheer .nihi-glow { background: #f8e6c1; }
+.nihi-result { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 470px; min-height: 169px; margin: 0 auto 24px; }
+.nihi-result .nihi-stage { flex: none; width: 153px; height: 165px; }
+.nihi-result .nihi-stage img { height: 230px; margin-bottom: -59px; }
+.nihi-result .nihi-glow { width: 122px; height: 122px; left: 15px; bottom: 9px; }
+.nihi-result figcaption { width: min(100%, 240px); text-align: left; margin: 0 12px 0 0; }
+.nihi-result .nihi-star-one { left: 9px; top: 19px; }
+.nihi-result .nihi-star-two { right: 12px; top: 24px; }
+
+@keyframes nihi-appear { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes nihi-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.015); } }
+@keyframes nihi-wave { 0%,100% { transform: translateY(0) rotate(0deg); } 18% { transform: translateY(-4px) rotate(-2deg); } 35% { transform: translateY(-2px) rotate(1.6deg); } 50% { transform: translateY(-5px) rotate(-1deg); } 68% { transform: translateY(0) rotate(0deg); } }
+@keyframes nihi-ponder { 0%,100% { transform: translateY(0) rotate(0deg); } 40% { transform: translateY(-3px) rotate(-2deg); } 70% { transform: translateY(0) rotate(1deg); } }
+@keyframes nihi-jump { 0%,100% { transform: translateY(0) rotate(0); } 28% { transform: translateY(-13px) rotate(-3deg); } 54% { transform: translateY(-4px) rotate(2deg); } 72% { transform: translateY(-9px) rotate(-1deg); } }
+@keyframes nihi-comfort { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes nihi-sparkle { 0%,100% { opacity: .15; transform: scale(.65) rotate(-12deg); } 45% { opacity: 1; transform: scale(1.14) rotate(12deg); } }
+@keyframes nihi-bubble { 0%,100% { transform: translateY(0); } 28% { transform: translateY(-4px); } 52% { transform: translateY(0); } }
+@keyframes nihi-greet { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-8px) rotate(-4deg); } 70% { transform: translateY(-3px) rotate(3deg); } }
+
