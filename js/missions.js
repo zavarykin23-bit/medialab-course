@@ -28,4 +28,9 @@
     }
     return state;
   }
+  function audioSize(s) {
+    if (s.format === "wav") return 44100 * 16 * 2 * 60 / 8000;
+    if (s.format === "flac") return 44100 * 16 * 2 * 60 / 8000 * .6;
+    return s.bitrate * 60 / 8;
+  }
 })();
