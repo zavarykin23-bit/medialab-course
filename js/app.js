@@ -79,7 +79,7 @@
         </nav>
         <div class="sidebar-bottom"><div class="level-badge"><span class="level-icon">${icon("bolt")}</span><span><strong>Уровень ${level()}</strong><small>${totalXp} XP собрано</small></span></div><div class="mini-progress"><span style="width:${totalXp % 100}%"></span></div><p>До следующего уровня: ${100 - totalXp % 100} XP</p></div>
       </aside>
-      <div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">КУРС · ВАРИАНТ №25</span><span>Мультимедийные технологии</span></div><div class="topbar-right"><span class="topbar-reward">${icon("bolt")} ${totalXp} XP</span><span class="topbar-progress">${icon("trophy")} ${completionPercent()}%</span><span class="avatar" aria-label="Уровень ${level()}">${level()}</span></div></header><main id="main-content" class="main-content">${content}</main><footer class="footer">МедиаЛаб · Курсовой проект · Вариант №25</footer></div>
+      <div class="workspace"><header class="topbar"><div class="topbar-title">Мультимедийные технологии</div><div class="topbar-right"><span class="topbar-reward">${icon("bolt")} ${totalXp} XP</span><span class="topbar-progress">${icon("trophy")} ${completionPercent()}%</span><span class="avatar" aria-label="Уровень ${level()}">${level()}</span></div></header><main id="main-content" class="main-content">${content}</main><footer class="footer">МедиаЛаб</footer></div>
     </div>`;
   }
 
