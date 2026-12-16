@@ -60,7 +60,7 @@ function cover() {
   b+=line(1430,654,1430,735,C.gold,4)+text(1040,743,'00:00',14,C.muted)+text(1665,743,'00:06',14,C.muted);
   b+=`<g transform="rotate(-10 1088 192)">${rect(978,123,240,136,'url(#violet)',26)}${text(1005,165,'ВЕКТОР',16,'#e3d6fa',700)}<path d="M1010 219Q1083 135 1165 209" fill="none" stroke="#fff" stroke-width="5"/>${[1010,1165].map(x=>rect(x-7,202,14,14,C.gold,3)).join('')}</g>`;
   b+=`<g transform="rotate(9 1660 844)">${rect(1539,784,256,155,'#fff',26)}${circle(1667,851,42,'#e7dbf7')}<path d="m1657 827 34 24-34 24Z" fill="${C.purple}"/>${text(1570,915,'ДВИЖЕНИЕ',17,C.muted,650)}</g>`;
-  b+=star(1811,445,26,C.gold)+star(938,655,19,C.mint)+circle(1280,195,11,C.mint)+text(92,1018,'МУЛЬТИМЕДИЙНЫЕ ТЕХНОЛОГИИ  /  ВАРИАНТ №25',17,C.muted,600,'letter-spacing="1.5"');
+  b+=star(1811,445,26,C.gold)+star(938,655,19,C.mint)+circle(1280,195,11,C.mint);
   return svg('Мультимедийные технологии — заставка учебного пособия МедиаЛаб',b,1920,1080);
 }
 function rasterVector(zoom=4, moving=false) {
